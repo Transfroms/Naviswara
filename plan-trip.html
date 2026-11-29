@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan Your Trip | World Traveler</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/plan-trip.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="plan">
+  <header id="nav"></header>
+  <main class="page plan">
+    <form id="plan" class="card">
+      <h2>Plan your trip</h2>
+      <label for="fc">Negara keberangkatan</label>
+      <select id="fc" class="field"></select>
+      <label for="fa">Bandara keberangkatan</label>
+      <select id="fa" class="field"></select>
+      <button type="button" id="swap" class="btn alt">Swap</button>
+      <label for="tc">Negara tujuan</label>
+      <select id="tc" class="field"></select>
+      <label for="ta">Bandara tujuan</label>
+      <select id="ta" class="field"></select>
+      <label for="trip">Jenis perjalanan</label>
+      <select id="trip" class="field">
+        <option value="one">One Way</option>
+        <option value="round">Round Trip</option>
+      </select>
+      <label for="date">Tanggal berangkat</label>
+      <input type="date" id="date" class="field" required>
+      <label id="retwrap" class="hidden" for="ret">Tanggal pulang</label>
+      <input type="date" id="ret" class="field hidden">
+      <label for="pax">Penumpang</label>
+      <input type="number" id="pax" class="field" min="1" max="9" value="1" required>
+      <label for="cls">Kelas</label>
+      <select id="cls" class="field">
+        <option value="economy">Economy</option>
+        <option value="premium">Premium Economy</option>
+        <option value="business">Business</option>
+        <option value="first">First Class</option>
+      </select>
+      <label for="cur">Mata uang</label>
+      <select id="cur" class="field">
+        <option>IDR</option>
+        <option>USD</option>
+        <option>EUR</option>
+      </select>
+      <button type="submit" class="btn">Search Flight</button>
+    </form>
+    <section>
+      <div id="out"><p class="empty">Pilih rute, lalu tekan Search Flight.</p></div>
+      <div id="rmap"></div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/airports.js"></script>
+  <script src="js/airports.js"></script>
+  <script src="js/price-estimator.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/flight-planner.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
