@@ -1,0 +1,20 @@
+@media (max-width: 900px) {
+  .plan { grid-template-columns: 1fr; }
+  .panel { top: auto; left: 8px; right: 8px; width: auto; max-height: 55%; }
+  .legend { display: none; }
+  #rmap { height: 380px; }
+}
+
+@media (max-width: 600px) {
+  nav { padding: 8px 10px; gap: 4px; }
+  nav b { width: 100%; margin: 2px 0 6px; }
+  nav a { padding: 7px 10px; font-size: .9rem; }
+  .hero { padding: 24px 16px 16px; }
+  .search { left: 52px; width: calc(100% - 64px); }
+  .map-wrap { height: 72vh; min-height: 520px; }
+  #reset { bottom: 12px; left: 8px; }
+  .grid { grid-template-columns: 1fr; padding: 12px 0; }
+  .page { padding: 16px; }
+  .card { padding: 14px; }
+  #rmap { height: 330px; }
+}
