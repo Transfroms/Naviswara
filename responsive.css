@@ -1,0 +1,2 @@
+@media(max-width:900px){.plan{grid-template-columns:1fr}.panel{top:auto;left:8px;right:8px;width:auto;max-height:55%}.legend{display:none}}
+@media(max-width:600px){nav{padding:10px}nav b{width:100%}.search{left:52px;width:calc(100% - 64px)}.map-wrap{height:78vh}}

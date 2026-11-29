@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="id">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Naviswara</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body data-page="home">
+    <header id="nav"></header>
+<section class="hero">
+    <h1>Klik sebuah negara. Temukan bandaranya.</h1>
+    <p>Pilih keberangkatan dan tujuan langsung dari peta, lalu lihat rute dan perkiraan harganya.</p>
+    <div class="stats" id="stats"></div>
+</section> 
+<main class="map-wrap">
+<div class="search">
+    <input id="search" placeholder="Cari negara, kota, atau bandara" autocomplete="off">
+    <ul id="results"></ul>
+</div>
+<div id="map"></div>
+<button id="reset" class="btn">Reset View</button>
+<div class="legend">
+    <i class="o"></i>Bandara <i class="c"></i>Negara dipilih <i class="l"></i>Daratan
+</div>
+<aside id="panel" class="panel hidden"></aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="data/airports.js"></script><script src="js/airports.js"></script><script src="js/countries.js"></script><script src="js/airport-detail.js"></script><script src="js/map.js"></script><script src="js/main.js"></script></body></html>

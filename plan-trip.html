@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan Your Trip | World Traveler</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/plan-trip.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body data-page="plan"><header id="nav"></header>
+<main class="page plan"><form id="plan" class="card"><h2>Plan your trip</h2>
+<label>FROM: Departure<select id="fc" class="field"></select><select id="fa" class="field"></select></label>
+<button type="button" id="swap" class="btn alt">Swap</button>
+<label>TO: Destination<select id="tc" class="field"></select><select id="ta" class="field"></select></label>
+<label>Jenis perjalanan<select id="trip" class="field"><option value="one">One Way</option><option value="round">Round Trip</option></select></label>
+<label>Tanggal berangkat<input type="date" id="date" class="field" required></label>
+<label id="retwrap" class="hidden">Tanggal pulang<input type="date" id="ret" class="field"></label>
+<label>Penumpang<input type="number" id="pax" class="field" min="1" max="9" value="1"></label>
+<label>Kelas<select id="cls" class="field"><option value="economy">Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option><option value="first">First Class</option></select></label>
+<label>Mata uang<select id="cur" class="field"><option>IDR</option><option>USD</option><option>EUR</option></select></label>
+<button class="btn">Search Flight</button></form>
+<section><div id="out"><p class="empty">Pilih rute, lalu tekan Search Flight.</p></div><div id="rmap"></div></section></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="data/airports.js"></script><script src="js/airports.js"></script><script src="js/price-estimator.js"></script><script src="js/map.js"></script><script src="js/flight-planner.js"></script><script src="js/main.js"></script></body></html>
