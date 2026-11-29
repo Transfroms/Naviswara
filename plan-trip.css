@@ -1,7 +1,0 @@
-.plan{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
-.plan label{display:block;font-weight:600;margin-top:10px}
-#swap{margin:10px 0}
-#rmap{height:440px;border-radius:var(--r);box-shadow:var(--sh);margin-top:18px;background:var(--ocean)}
-.big{font-size:1.6rem;font-weight:800;color:var(--blue)}
-.route{animation:dash 1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-20}}
