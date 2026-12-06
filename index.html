@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jelajahi negara dan bandara dunia dengan peta interaktif.">
+  <title>Naviswara - Jelajahi Dunia</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="css/style.css?v=20261206">
+  <link rel="stylesheet" href="css/home.css?v=20261206">
+  <link rel="stylesheet" href="css/home-interactive.css?v=20261206">
+  <link rel="stylesheet" href="css/navbar-home.css?v=20261206">
+  <link rel="stylesheet" href="css/responsive.css?v=20261206">
+</head>
+<body data-page="home">
+  <header id="nav"></header>
+  <script src="js/navbar-home.js?v=20261206"></script>
+  <main class="map-wrap">
+    <section class="flight-search-card" aria-label="Pencarian penerbangan">
+      <div class="flight-topbar">
+        <div class="trip-types" role="group" aria-label="Jenis perjalanan">
+          <button type="button" class="selected" data-trip="one">Sekali Jalan</button>
+          <button type="button" data-trip="round">Pulang Pergi</button>
+          <button type="button" data-trip="multi">Multi-kota</button>
+        </div>
+        <div class="flight-options">
+          <label class="direct-option"><input type="checkbox"> Penerbangan langsung</label>
+          <label>♙ <select aria-label="Jumlah penumpang"><option>1 Dewasa</option><option>2 Dewasa</option><option>3 Dewasa</option></select></label>
+          <label>♧ <select aria-label="Kelas kabin"><option>Ekonomi</option><option>Premium Ekonomi</option><option>Bisnis</option><option>First Class</option></select></label>
+        </div>
+      </div>
+      <div class="flight-fields one-way">
+        <label class="flight-field">Dari
+          <select id="flight-from-country" class="flight-country" aria-label="Negara keberangkatan">
+            <option value="">Pilih negara</option>
+          </select>
+          <span class="airport-input"><span aria-hidden="true">✈</span><input id="flight-from" aria-label="Bandara keberangkatan" readonly><small>Klik bandara di peta untuk memilih</small></span>
+        </label>
+        <button class="swap-airports" type="button" aria-label="Tukar bandara">↔</button>
+        <label class="flight-field">Ke
+          <select id="flight-to-country" class="flight-country" aria-label="Negara tujuan">
+            <option value="">Pilih negara</option>
+          </select>
+          <span class="airport-input"><span aria-hidden="true">✈</span><input id="flight-to" aria-label="Bandara tujuan" readonly><small>Klik bandara di peta untuk memilih</small></span>
+        </label>
+        <label class="date-field"><span aria-hidden="true">▣</span><input type="date" aria-label="Tanggal berangkat"></label>
+        <label class="date-field return-date"><span aria-hidden="true">▣</span><input type="date" aria-label="Tanggal pulang"></label>
+        <div id="multi-city-destinations" class="multi-city-destinations hidden">
+          <p class="multi-city-note">Maksimal 3 tujuan. Setiap tujuan berikutnya berangkat dari bandara sebelumnya.</p>
+          <div id="multi-city-rows"></div>
+          <button id="add-destination" class="add-destination hidden" type="button">＋ Tambah tujuan</button>
+        </div>
+        <a class="flight-submit" href="plan-trip.html">Cari penerbangan</a>
+      </div>
+      <div class="flight-inspiration">
+        <span aria-hidden="true">◎</span> Butuh inspirasi?
+        <a href="destinations.html">Eksplor destinasi penerbangan&nbsp; →</a>
+      </div>
+    </section>
+    <button class="flight-panel-handle" type="button" aria-label="Ciutkan panel pencarian">
+      <span class="flight-panel-label">Tekan kembali untuk menutup</span>
+      <span class="flight-panel-arrow" aria-hidden="true">⌃</span>
+    </button>
+    <div class="search">
+      <label class="sr-only" for="search">Cari negara, kota, atau bandara</label>
+      <input id="search" type="search" placeholder="Cari negara, kota, atau bandara" autocomplete="off">
+      <ul id="results" aria-label="Hasil pencarian"></ul>
+    </div>
+    <div id="map" aria-label="Peta dunia interaktif"></div>
+    <button id="reset" class="btn" type="button">Reset View</button>
+    <div class="legend" aria-label="Legenda peta">
+      <i class="o"></i>Bandara
+      <i class="c"></i>Negara dipilih
+      <i class="l"></i>Daratan
+    </div>
+    <aside id="panel" class="panel hidden" aria-live="polite"></aside>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="data/airports.js"></script>
+  <script src="js/airports.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/airport-detail.js"></script>
+  <script src="js/map.js?v=20261207"></script>
+  <script src="js/main.js?v=20261206"></script>
+  <script src="js/home-flight-search.js?v=20261207"></script>
+  <script src="js/home-interactive.js?v=20261206"></script>
+</body>
+</html>
