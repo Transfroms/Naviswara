@@ -1,0 +1,22 @@
+@media (max-width: 900px) {
+  .plan { grid-template-columns: 1fr; }
+  .panel { top: auto; left: 8px; right: 8px; bottom: 56px; width: auto; max-height: 55%; }
+  #rmap { height: 380px; }
+}
+
+@media (max-width: 600px) {
+  .site-topbar { min-height: 76px; padding: 4px 10px; gap: 6px; flex-wrap: wrap; }
+  .site-topbar > b { margin-right: auto; }
+  .primary-nav { order: 1; width: 100%; gap: 4px; overflow-x: auto; flex-wrap: nowrap; }
+  .primary-nav a { padding: 6px 10px; font-size: .86rem; }
+  .account-popup { right: 0; width: min(250px, calc(100vw - 20px)); }
+  .search { left: 52px; width: calc(100% - 64px); }
+  .map-wrap { height: calc(100vh - 96px); min-height: 420px; }
+  #reset { bottom: 12px; left: 8px; }
+  .legend { bottom: 12px; right: 8px; padding: 8px; font-size: .75rem; }
+  .legend i { margin-left: 4px; margin-right: 4px; }
+  .grid { grid-template-columns: 1fr; padding: 12px 0; }
+  .page { padding: 16px; }
+  .card { padding: 14px; }
+  #rmap { height: 330px; }
+}

@@ -1,0 +1,26 @@
+/* Gaya navbar KHUSUS index.html (kelas hn-*). Halaman lain memakai .site-topbar di style.css. */
+body[data-page="home"] #nav { /* ubah latar, bayangan, atau transparansi navbar index di sini */ }
+.hn-topbar { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 20px; }
+.hn-brand { margin-right: auto; font-size: 1.1rem; color: var(--blue); }
+.hn-links { display: flex; gap: 6px; align-items: center; }
+.hn-links a { padding: 7px 12px; border-radius: 99px; color: var(--navy); text-decoration: none; transition: .2s; white-space: nowrap; }
+.hn-links a:hover, .hn-links a.on { background: var(--blue); color: #fff; }
+.hn-account { position: relative; flex: none; }
+.hn-account-btn { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #dce8f0; border-radius: 12px; background: #fff; color: var(--navy); font: 600 .92rem system-ui, sans-serif; cursor: pointer; }
+.hn-account-btn:hover, .hn-account-btn[aria-expanded="true"] { border-color: #b9d8ed; background: #f4faff; color: #0878d1; }
+.hn-popup { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 1001; width: 250px; padding: 8px; border: 1px solid #e4edf3; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px rgba(21,45,74,.18); animation: fade .16s; }
+.hn-account.open .hn-popup { display: block; }
+.hn-popup > a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 10px; color: var(--navy); font-weight: 600; text-decoration: none; }
+.hn-popup > a span { width: 20px; color: #65839b; text-align: center; }
+.hn-popup > a:hover { background: #eaf5fc; color: #0878d1; }
+.hn-popup > a:hover span { color: #0878d1; }
+.hn-popup-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding: 10px 4px 2px; border-top: 1px solid #e8eef3; }
+.hn-popup-auth a { padding: 9px 8px; border: 1px solid #b9d8ed; border-radius: 10px; background: #f4faff; color: #0878d1; text-align: center; text-decoration: none; font-size: .9rem; font-weight: 700; }
+.hn-popup-auth a:last-child { border-color: #079bf0; background: #079bf0; color: #fff; }
+.hn-links a:focus-visible, .hn-account-btn:focus-visible, .hn-popup a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .hn-topbar { min-height: 76px; padding: 4px 10px; gap: 6px; flex-wrap: wrap; }
+  .hn-links { order: 1; width: 100%; gap: 4px; overflow-x: auto; flex-wrap: nowrap; }
+  .hn-links a { padding: 6px 10px; font-size: .86rem; }
+  .hn-popup { width: min(250px, calc(100vw - 20px)); }
+}

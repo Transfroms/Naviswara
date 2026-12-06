@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan Your Trip | Naviswara</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css?v=20261206">
+  <link rel="stylesheet" href="css/plan-trip.css?v=20261208">
+  <link rel="stylesheet" href="css/responsive.css?v=20261206">
+</head>
+<body data-page="plan">
+  <header id="nav"></header>
+  <script src="js/navbar.js?v=20261206"></script>
+  <main class="page trip">
+    <ol class="stepper" id="stepper" aria-label="Langkah pemesanan">
+      <li class="on"><b>1</b><span>Rute</span></li><li><b>2</b><span>Penumpang</span></li><li><b>3</b><span>Pembayaran</span></li><li><b>4</b><span>E-ticket</span></li>
+    </ol>
+    <div class="trip-layout" id="trip-top">
+      <section class="card trip-main">
+        <section class="step active" data-step="1">
+          <h2>Mau terbang ke mana?</h2>
+          <p class="sub">Pilih rute dan tanggal. Harga dan durasi adalah simulasi, bukan tiket real-time.</p>
+          <form id="plan">
+            <div class="seg" id="trip-seg"><button type="button" class="sel" data-trip="one">Sekali Jalan</button><button type="button" data-trip="round">Pulang Pergi</button><button type="button" data-trip="multi">Multi kota</button></div>
+            <div id="single-route" class="route-grid">
+              <div><label for="fc">Negara keberangkatan</label><select id="fc" class="field"></select><label for="fa">Bandara keberangkatan</label><select id="fa" class="field"></select></div>
+              <button type="button" id="swap" class="swap" aria-label="Tukar bandara">↔</button>
+              <div><label for="tc">Negara tujuan</label><select id="tc" class="field"></select><label for="ta">Bandara tujuan</label><select id="ta" class="field"></select></div>
+            </div>
+            <div id="multi-wrap" class="multi-wrap hidden">
+              <div id="multi-legs"></div>
+              <small class="muted">Atur 2 sampai 5 penerbangan untuk rute multi kota.</small>
+              <button type="button" id="add-leg" class="btn ghost add-leg">+ Tambah kota</button>
+            </div>
+            <div class="row3">
+              <div id="single-datewrap"><label for="date">Tanggal berangkat</label><input type="date" id="date" class="field" required></div>
+              <div id="retwrap" class="hidden"><label for="ret">Tanggal pulang</label><input type="date" id="ret" class="field"></div>
+              <div><label for="pax">Penumpang</label><div class="qty"><button type="button" data-d="-1" aria-label="Kurangi">−</button><input type="number" id="pax" class="field" min="1" max="9" value="1" required><button type="button" data-d="1" aria-label="Tambah">+</button></div></div>
+              <div><label for="cls">Kelas</label><select id="cls" class="field"><option value="economy">Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option><option value="first">First Class</option></select></div>
+              <div><label for="cur">Mata uang</label><select id="cur" class="field"><option>IDR</option><option>USD</option><option>EUR</option></select></div>
+            </div>
+            <button type="submit" class="btn go">Cari penerbangan</button>
+          </form>
+          <div id="out" class="opts" aria-live="polite"></div>
+          <div class="nav-row end"><button class="btn" id="to2" type="button" disabled>Lanjut ke data penumpang</button></div>
+        </section>
+        <section class="step" data-step="2">
+          <h2>Data penumpang</h2>
+          <p class="sub">Isi nama sesuai kartu identitas. Data hanya dipakai di halaman ini dan tidak disimpan.</p>
+          <form id="pax-form">
+            <div id="pax-list"></div>
+            <label for="email">Email kontak</label><input id="email" class="field" type="email" required autocomplete="email" placeholder="nama@email.com">
+            <label for="phone">Nomor telepon</label><input id="phone" class="field" type="tel" required pattern="[0-9+ ]{8,16}" title="8 sampai 16 angka" autocomplete="tel" placeholder="0812 3456 7890">
+            <div class="nav-row"><button class="btn ghost" type="button" data-back>Kembali</button><button class="btn" type="submit">Lanjut ke pembayaran</button></div>
+          </form>
+        </section>
+        <section class="step" data-step="3">
+          <h2>Pilih pembayaran</h2>
+          <p class="sub">Ini simulasi. Tidak ada uang atau data kartu yang diproses.</p>
+          <div id="methods" class="methods"></div><div id="pd"></div>
+          <div class="nav-row"><button class="btn ghost" type="button" data-back>Kembali</button><button class="btn" id="pay" type="button">Bayar</button></div>
+        </section>
+        <section class="step" data-step="4"><div id="ticket"></div></section>
+      </section>
+      <aside class="card trip-summary" aria-label="Ringkasan pesanan"><div id="rmap"></div><div id="sum"></div></aside>
+    </div>
+  </main>
+  <div id="proc" class="proc hidden" role="status"><div><h3>Memproses pembayaran…</h3><div class="bar"><i></i><em aria-hidden="true">✈</em></div><small>Mohon tunggu sebentar</small></div></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/airports.js"></script>
+  <script src="js/airports.js"></script>
+  <script src="js/price-estimator.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/flight-planner.js?v=20261208"></script>
+  <script src="js/main.js?v=20261206"></script>
+</body>
+</html>

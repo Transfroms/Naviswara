@@ -1,0 +1,23 @@
+.account-page{max-width:760px;margin:0 auto;padding-top:36px}
+.account-page h1{margin:0 0 8px;font-size:1.8rem}
+.account-intro{margin:0 0 22px;color:#64748b}
+.account-card{padding:28px}
+.account-empty{display:grid;justify-items:center;gap:12px;padding:36px 20px;text-align:center}
+.account-empty-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#eaf5fc;color:#0878d1;font-size:1.6rem}
+.account-empty h2{margin:0;color:var(--navy)}
+.account-empty p{max-width:440px;margin:0;color:#64748b;line-height:1.6}
+.account-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.account-actions a{padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700}
+.account-primary{background:#079bf0;color:#fff}
+.account-secondary{border:1px solid #b9d8ed;background:#f4faff;color:#0878d1}
+.account-notice{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fff7e2;color:#775b18;font-size:.9rem;line-height:1.5}
+.account-form{display:grid;gap:14px;max-width:460px;margin:0 auto}
+.account-form h1{margin-bottom:0}
+.account-form>p{margin:0;color:#64748b;line-height:1.5}
+.account-form label{display:grid;gap:6px;font-weight:600}
+.account-form input{width:100%;padding:11px 12px;border:1px solid #cbd5df;border-radius:10px;font:inherit}
+.account-form button{width:100%;margin-top:4px}
+.account-form button:disabled{background:#9bb2c4;cursor:not-allowed;box-shadow:none}
+.account-form .account-switch{text-align:center;font-size:.9rem}
+.account-form .account-switch a{color:#0878d1;font-weight:700}
+@media(max-width:600px){.account-page{padding:24px 14px}.account-card{padding:20px}.account-empty{padding:28px 8px}}

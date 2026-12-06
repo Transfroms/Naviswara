@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cari hotel lewat berbagai platform pemesanan untuk perjalananmu.">
+  <title>Hotel | Naviswara</title>
+  <link rel="stylesheet" href="css/style.css?v=20261206">
+  <link rel="stylesheet" href="css/hotels.css?v=20261206">
+  <link rel="stylesheet" href="css/responsive.css?v=20261206">
+</head>
+<body data-page="static">
+  <header id="nav"></header>
+  <script src="js/navbar.js?v=20261206"></script>
+  <main class="page hotels-page">
+    <section class="hotel-intro">
+      <span class="hotel-eyebrow">NAVISWARA STAYS</span>
+      <h1>Temukan tempat menginap</h1>
+      <p>Cari hotel yang pas untuk perjalananmu.</p>
+    </section>
+    <form id="hotel-search-form" class="hotel-search">
+      <label for="hotel-country">Negara tujuan
+        <input id="hotel-country" name="country" type="text" placeholder="Contoh: Jepang" required>
+      </label>
+      <label for="hotel-location">Kota tujuan
+        <input id="hotel-location" name="location" type="search" placeholder="Contoh: Tokyo" required>
+      </label>
+      <label for="hotel-checkin">Check-in
+        <input id="hotel-checkin" name="checkin" type="date" required>
+      </label>
+      <label for="hotel-checkout">Check-out
+        <input id="hotel-checkout" name="checkout" type="date" required>
+      </label>
+      <label for="hotel-guests">Tamu
+        <select id="hotel-guests" name="guests">
+          <option value="1">1 tamu</option>
+          <option value="2" selected>2 tamu</option>
+          <option value="3">3 tamu</option>
+          <option value="4">4 tamu</option>
+          <option value="5">5 tamu</option>
+        </select>
+      </label>
+      <button class="hotel-search-button" type="submit">Cari hotel</button>
+    </form>
+    <section class="hotel-recommendations" aria-labelledby="hotel-recommendations-title">
+      <div class="hotel-section-heading">
+        <div>
+          <span class="hotel-eyebrow">PILIHAN PLATFORM</span>
+          <h2 id="hotel-recommendations-title">Cari hotel di situs pilihanmu</h2>
+        </div>
+        <p>Buka platform pilihanmu untuk mencari dan membandingkan tempat menginap.</p>
+      </div>
+      <div class="hotel-grid">
+        <article class="hotel-card">
+          <div class="hotel-cover hotel-cover-booking"><span>SITUS PEMESANAN</span><strong>Booking.com</strong></div>
+          <div class="hotel-card-content">
+            <p>Temukan hotel, apartemen, dan berbagai pilihan penginapan di banyak kota.</p>
+            <a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Kunjungi Booking.com <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="hotel-card">
+          <div class="hotel-cover hotel-cover-agoda"><span>SITUS PEMESANAN</span><strong>Agoda</strong></div>
+          <div class="hotel-card-content">
+            <p>Jelajahi pilihan hotel dan penawaran menginap untuk berbagai destinasi.</p>
+            <a href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer">Kunjungi Agoda <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="hotel-card">
+          <div class="hotel-cover hotel-cover-traveloka"><span>SITUS PEMESANAN</span><strong>Traveloka</strong></div>
+          <div class="hotel-card-content">
+            <p>Cari hotel dan penginapan untuk membantu merencanakan perjalananmu.</p>
+            <a href="https://www.traveloka.com/en-id/hotel" target="_blank" rel="noopener noreferrer">Kunjungi Traveloka <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="hotel-card">
+          <div class="hotel-cover hotel-cover-hotels"><span>SITUS PEMESANAN</span><strong>Hotels.com</strong></div>
+          <div class="hotel-card-content">
+            <p>Bandingkan berbagai pilihan hotel dan temukan tempat menginap yang cocok.</p>
+            <a href="https://www.hotels.com/" target="_blank" rel="noopener noreferrer">Kunjungi Hotels.com <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js?v=20261206"></script>
+  <script src="js/hotels.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.dest .pic{height:110px;border-radius:12px;display:grid;place-items:center;font-size:3rem;margin-bottom:10px}
+.g1{background:linear-gradient(135deg,var(--sky),var(--green))}
+.g2{background:linear-gradient(135deg,var(--yellow),var(--orange))}
+.g3{background:linear-gradient(135deg,var(--blue),var(--sky))}
+.dest .btn{margin-top:10px}
