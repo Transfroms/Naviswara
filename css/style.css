@@ -1,4 +1,4 @@
-:root{--nav-h:56px;--blue:#1677FF;--sky:#58C8F5;--ocean:#B7E3F5;--navy:#152D4A;--green:#63C7A5;--orange:#FFAD5C;--yellow:#FFD66B;--bg:#F5F8FC;--white:#fff;--r:16px;--sh:0 8px 24px rgba(21,45,74,.12)}
+:root{--nav-h:56px;--blue:#117c86;--sky:#a5d8d8;--ocean:#e5f1f0;--navy:#1c3548;--green:#3c9b7d;--orange:#e99a6b;--yellow:#eacb76;--map-land:#e9d8bd;--notice-bg:#fbf4e3;--notice-ink:#78602c;--bg:#f2f7f6;--white:#fff;--r:16px;--sh:0 10px 28px rgba(28,53,72,.1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}

@@ -5,7 +5,12 @@ const CARTO_KEY = '';
 const TILE = CARTO_KEY
   ? { url: `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`, attr: '© OpenStreetMap © CARTO' }
   : { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles © Esri' };
-const PASTEL = ['#FFE3B3', '#CDEFD9', '#D9E6FF', '#FAD4E4', '#E6DDF8', '#FFF3B0'];
+const PASTEL = ['#e9d8bd', '#c4ddcb', '#c9dce6', '#e7cfd0', '#d8d1e8', '#eee0aa', '#c2dcd7', '#e8d0b8'];
+const countryColor = cc => {
+  const hash = [...(cc || '')].reduce((value, char) => value * 31 + char.charCodeAt(0), 0);
+  return PASTEL[Math.abs(hash) % PASTEL.length];
+};
+const themeColor = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const HOME = [[20, 10], 3];
 const WORLD_BOUNDS = [[-85.05112878, -180], [85.05112878, 180]];
 
@@ -54,9 +59,10 @@ async function initHome() {
   });
   cluster.on('clustermouseout', event => event.layer.closeTooltip());
   let sel;
+  const countryStyle = feature => ({ color: '#fff', weight: .8, fillColor: countryColor(ccOf(feature, ccs)), fillOpacity: .52 });
 
   const gj = L.geoJSON(geo, {
-    style: f => ({ color: '#fff', weight: 0, fillColor: PASTEL[(ccOf(f, ccs) || 'x').charCodeAt(0) % 6], fillOpacity: .5 }),
+    style: countryStyle,
     onEachFeature: (f, l) => {
       const cc = ccOf(f, ccs); if (cc) byCC[cc] = l;
       l.bindTooltip(nameOf(f), { sticky: true });
@@ -67,6 +73,11 @@ async function initHome() {
   const routeLayer = L.layerGroup().addTo(map);
   const routeSelection = { from: null, to: null };
   let routeFrame;
+  document.addEventListener('nv-theme-change', () => {
+    gj.setStyle(countryStyle);
+    if (sel) sel.setStyle({ fillColor: themeColor('--accent') || '#117c86', fillOpacity: .74, weight: 2 });
+    drawRoute();
+  });
   const drawRoute = () => {
     if (routeFrame) cancelAnimationFrame(routeFrame);
     routeFrame = null;
@@ -87,13 +98,13 @@ async function initHome() {
     map.flyToBounds(routes.map(route => route.points).flat(), { padding: [40, 40], maxZoom: 5, duration: 1 });
     const drawnAirports = new Set();
     routes.forEach((route, index) => {
-      L.polyline(route.points, { color: '#1677FF', weight: 4, dashArray: '10 10', className: 'route-line' }).addTo(routeLayer);
+      L.polyline(route.points, { color: themeColor('--accent') || '#117c86', weight: 4, dashArray: '10 10', className: 'route-line' }).addTo(routeLayer);
       if (!drawnAirports.has(route.from.i)) {
-        L.circleMarker([route.from.la, route.from.lo], { radius: 8, color: '#fff', weight: 3, fillColor: index ? '#58C8F5' : '#63C7A5', fillOpacity: 1 }).bindTooltip(`${route.from.i}: ${route.from.m}`).addTo(routeLayer);
+        L.circleMarker([route.from.la, route.from.lo], { radius: 8, color: '#fff', weight: 3, fillColor: index ? (themeColor('--sky') || '#a5d8d8') : (themeColor('--green') || '#3c9b7d'), fillOpacity: 1 }).bindTooltip(`${route.from.i}: ${route.from.m}`).addTo(routeLayer);
         drawnAirports.add(route.from.i);
       }
       if (!drawnAirports.has(route.to.i)) {
-        L.circleMarker([route.to.la, route.to.lo], { radius: 8, color: '#fff', weight: 3, fillColor: '#FFAD5C', fillOpacity: 1 }).bindTooltip(`${route.to.i}: ${route.to.m}`).addTo(routeLayer);
+        L.circleMarker([route.to.la, route.to.lo], { radius: 8, color: '#fff', weight: 3, fillColor: themeColor('--orange') || '#e99a6b', fillOpacity: 1 }).bindTooltip(`${route.to.i}: ${route.to.m}`).addTo(routeLayer);
         drawnAirports.add(route.to.i);
       }
     });
@@ -161,7 +172,7 @@ async function initHome() {
     if (sel) gj.resetStyle(sel);
     sel = null;
     if (!l) { const pts = byCountry(air, cc).map(a => [a.la, a.lo]); if (pts.length) map.flyToBounds(pts, { maxZoom: 6 }); }
-    if (l) { sel = l; l.setStyle({ fillColor: '#58C8F5', fillOpacity: .75, weight: 2 }); l.bringToFront(); map.flyToBounds(l.getBounds(), { duration: 1, maxZoom: 6 }); }
+    if (l) { sel = l; l.setStyle({ fillColor: themeColor('--accent') || '#117c86', fillOpacity: .74, weight: 2 }); l.bringToFront(); map.flyToBounds(l.getBounds(), { duration: 1, maxZoom: 6 }); }
     cluster.clearLayers();
     byCountry(air, cc).forEach(a => L.marker([a.la, a.lo], {
       cc: a.cc,

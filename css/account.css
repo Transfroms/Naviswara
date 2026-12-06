@@ -17,7 +17,7 @@
 .account-actions a,.last a{padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700}
 .account-primary{background:var(--accent);color:#fff}
 .account-secondary{border:1px solid var(--line);background:var(--tint);color:var(--accent-d)}
-.account-notice{margin:6px 0 0;padding:12px 14px;border-radius:12px;background:#fff7e2;color:#775b18;font-size:.88rem;line-height:1.5}
+.account-notice{margin:6px 0 0;padding:12px 14px;border-radius:12px;background:var(--notice-bg);color:var(--notice-ink);font-size:.88rem;line-height:1.5}
 .account-form{display:grid;gap:14px;max-width:460px;margin:0 auto}
 .account-form.wide{max-width:none;margin:0}
 .account-form h1{margin:0;text-align:center}

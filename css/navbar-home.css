@@ -3,14 +3,14 @@ body[data-page="home"] #nav { /* ubah latar, bayangan, atau transparansi navbar 
 .hn-topbar { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 20px; }
 .hn-brand { margin-right: auto; font-size: 1.1rem; color: var(--blue); }
 .hn-links { display: flex; gap: 6px; align-items: center; }
-.hn-links a { padding: 7px 12px; border-radius: 99px; color: var(--navy); text-decoration: none; transition: .2s; white-space: nowrap; }
+.hn-links a { padding: 7px 12px; border-radius: 99px; color: var(--ink); text-decoration: none; transition: .2s; white-space: nowrap; }
 .hn-links a:hover, .hn-links a.on { background: var(--blue); color: #fff; }
 .hn-account { position: relative; flex: none; }
-.hn-account-btn { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--navy); font: 600 .92rem system-ui, sans-serif; cursor: pointer; }
+.hn-account-btn { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 600 .92rem system-ui, sans-serif; cursor: pointer; }
 .hn-account-btn:hover, .hn-account-btn[aria-expanded="true"] { border-color: var(--line); background: var(--tint); color: var(--accent-d); }
-.hn-popup { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 1001; width: 250px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 12px 32px rgba(21,45,74,.18); animation: fade .16s; }
+.hn-popup { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 1001; width: 250px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 32px rgba(21,45,74,.18); animation: fade .16s; }
 .hn-account.open .hn-popup { display: block; }
-.hn-popup > a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 10px; color: var(--navy); font-weight: 600; text-decoration: none; }
+.hn-popup > a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .hn-popup > a span { width: 20px; color: var(--muted); text-align: center; }
 .hn-popup > a:hover { background: var(--accent-l); color: var(--accent-d); }
 .hn-popup > a:hover span { color: var(--accent-d); }

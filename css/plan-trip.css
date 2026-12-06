@@ -55,7 +55,7 @@
 .va b{font-size:1.4rem;letter-spacing:.06em}
 .qr{width:180px;margin:0 auto}
 .qr svg{display:block;width:100%;padding:8px;border-radius:12px;background:var(--surface)}
-.note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7e2;color:#775b18;font-size:.85rem}
+.note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--notice-bg);color:var(--notice-ink);font-size:.85rem}
 .trip-summary #rmap{height:210px;margin:0 0 12px;border-radius:16px;background:var(--ocean)}
 .trip-summary h3{margin:0;font-size:1.3rem}
 .muted{margin:2px 0 8px;color:var(--muted);font-size:.9rem}

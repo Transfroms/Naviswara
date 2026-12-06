@@ -96,7 +96,7 @@
   function settings() {
     const u = me(), T = window.NVTheme ? NVTheme.get() : { mode: 'auto', accent: 'blue', motion: 'on' };
     const MODES = [['light', 'Terang'], ['dark', 'Gelap'], ['auto', 'Otomatis']];
-    const ACC = [['blue', 'Biru', '#079bf0'], ['green', 'Hijau', '#14b886'], ['violet', 'Ungu', '#7c5cff'], ['orange', 'Oranye', '#f58a1f'], ['pink', 'Merah muda', '#ec4a8a']];
+    const ACC = [['blue', 'Biru laut', '#117c86'], ['green', 'Hijau', '#168767'], ['violet', 'Ungu', '#7057c8'], ['orange', 'Oranye', '#d97832'], ['pink', 'Merah muda', '#c94c78']];
     const swt = (id, t, on) => `<label class="sw"><span>${t}</span><input type="checkbox" id="${id}"${on ? ' checked' : ''}><i></i></label>`;
     const look = `<section class="card"><h2>Tampilan</h2><p class="acc-sub">Berlaku di semua halaman pada browser ini, tanpa perlu login.</p>
       <h3 class="sub-h">Tema</h3><div class="mode-grid" id="modes">${MODES.map(([m, t]) => `<button type="button" class="mode${T.mode === m ? ' sel' : ''}" data-m="${m}" aria-pressed="${T.mode === m}"><i></i>${t}</button>`).join('')}</div>

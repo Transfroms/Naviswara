@@ -3,6 +3,7 @@ async function initPlanner() {
   const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
   const CLS = { economy: 'Economy', premium: 'Premium Economy', business: 'Business', first: 'First Class' };
+  const themeColor = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const METHODS = [['va', 'Virtual Account', 'Transfer lewat ATM atau mobile banking'], ['qris', 'QRIS', 'Scan dari e-wallet atau mobile banking'], ['card', 'Kartu kredit/debit', 'Simulasi, tanpa nomor kartu']];
   const air = await loadAirports(), map = makeMap('rmap'), layer = L.layerGroup().addTo(map);
   const ccs = [...new Set(air.map(a => a.cc))].sort((x, y) => ccName(x).localeCompare(ccName(y)));
@@ -38,7 +39,8 @@ async function initPlanner() {
   const drawRoute = (A, B) => {
     cancelAnimationFrame(raf); layer.clearLayers();
     const p = straightRoute(A, B), dot = (x, c) => L.circleMarker([x.la, x.lo], { radius: 8, color: '#fff', weight: 3, fillColor: c, fillOpacity: 1 }).bindTooltip(`${x.i}: ${x.m}`).addTo(layer);
-    L.polyline(p, { color: '#1677FF', weight: 4, dashArray: '10 10', className: 'route' }).addTo(layer); dot(A, '#63C7A5'); dot(B, '#FFAD5C');
+    L.polyline(p, { color: themeColor('--accent') || '#117c86', weight: 4, dashArray: '10 10', className: 'route' }).addTo(layer);
+    dot(A, themeColor('--green') || '#3c9b7d'); dot(B, themeColor('--orange') || '#e99a6b');
     const plane = L.marker(p[0], { icon: L.divIcon({ className: 'route-plane-marker', html: '<span class="route-plane">✈</span>', iconSize: [34, 34], iconAnchor: [17, 17] }), interactive: false }).addTo(layer);
     map.fitBounds(L.latLngBounds(p), { padding: [40, 40] });
     let t0; const f = t => { t0 ??= t; const k = ((t - t0) % 7000) / 7000; plane.setLatLng([p[0][0] + (p[1][0] - p[0][0]) * k, p[0][1] + (p[1][1] - p[0][1]) * k]); raf = requestAnimationFrame(f); };
@@ -136,7 +138,7 @@ async function initPlanner() {
     S.method = b.dataset.m; $$('.method').forEach(x => x.classList.toggle('sel', x === b)); showPay();
   };
   const confetti = () => {
-    const box = $('confetti'), col = ['#1677FF', '#58C8F5', '#63C7A5', '#FFAD5C', '#FFD66B'];
+    const box = $('confetti'), col = ['--accent', '--sky', '--green', '--orange', '--yellow'].map(themeColor);
     box.innerHTML = Array.from({ length: 36 }, () => `<i style="left:${Math.random() * 100}%;background:${col[Math.random() * 5 | 0]};--d:${2 + Math.random() * 1.8}s;--w:${Math.random() * .5}s"></i>`).join('');
     setTimeout(() => box.innerHTML = '', 4500);
   };

@@ -12,6 +12,7 @@
       const t = { ...read(), ...p };
       try { localStorage.setItem(K, JSON.stringify(t)); } catch { /* abaikan */ }
       root.classList.add('theme-fade'); apply(t); setTimeout(() => root.classList.remove('theme-fade'), 350);
+      window.dispatchEvent(new CustomEvent('nv-theme-change', { detail: t }));
       return t;
     }
   };
