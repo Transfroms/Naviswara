@@ -7,17 +7,19 @@
   <meta name="description" content="Naviswara adalah peta dunia 2D interaktif untuk menjelajahi negara dan bandara, melihat destinasi penerbangan, dan merencanakan rute penerbangan simulasi.">
 
   <!-- Existing stylesheets (kept) -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js?v=20261209"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261209">
+  <link rel="stylesheet" href="css/responsive.css?v=20261209">
+  <link rel="stylesheet" href="css/theme.css?v=20261209">
 
   <!-- Tailwind CSS v4 Play CDN (must come after the stylesheets above) -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body data-page="static" class="bg-[#F5F8FC] text-[#152D4A]">
+<body data-page="static" class="bg-(color:--bg) text-(color:--ink)">
 
-  <!-- Navigation is rendered here by js/main.js (do not remove) -->
+  <!-- Navbar dirender oleh js/navbar.js (jangan dihapus) -->
   <header id="nav"></header>
-   <script src="js/navbar.js?v=20261206"></script>
+  <script src="js/navbar.js?v=20261206"></script>
 
   <!--
     NOTE: spacing between sections uses flex + gap (not space-y / margins),
@@ -30,20 +32,20 @@
          1. HERO
          ============================================================ -->
     <section aria-labelledby="judul-tentang"
-             class="relative overflow-hidden rounded-2xl border border-[#B7E3F5] bg-white p-8 shadow-[0_8px_24px_rgba(21,45,74,0.08)] sm:p-12">
+             class="relative overflow-hidden rounded-2xl border border-(color:--line) bg-(color:--surface) p-8 shadow-[0_8px_24px_rgba(21,45,74,0.08)] sm:p-12">
 
       <!-- Decorative flight-route arc (purely visual) -->
       <svg aria-hidden="true" viewBox="0 0 320 200" fill="none"
            class="pointer-events-none absolute right-0 bottom-0 w-64 opacity-60 md:w-96 md:opacity-100">
-        <path d="M24 164C84 24 218 8 296 124" stroke="#58C8F5" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
-        <circle cx="24" cy="164" r="12" fill="#B7E3F5"/>
-        <circle cx="24" cy="164" r="5" fill="#1677FF"/>
-        <circle cx="296" cy="124" r="12" fill="#B7E3F5"/>
-        <circle cx="296" cy="124" r="5" fill="#63C7A5"/>
+        <path d="M24 164C84 24 218 8 296 124" stroke="var(--sky)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+        <circle cx="24" cy="164" r="12" fill="var(--ocean)"/>
+        <circle cx="24" cy="164" r="5" fill="var(--blue)"/>
+        <circle cx="296" cy="124" r="12" fill="var(--ocean)"/>
+        <circle cx="296" cy="124" r="5" fill="var(--green)"/>
       </svg>
 
       <div class="relative flex max-w-xl flex-col items-start gap-5">
-        <span class="inline-flex items-center rounded-full border border-[#B7E3F5] bg-[#F5F8FC] px-3.5 py-1.5 text-sm font-medium">
+        <span class="inline-flex items-center rounded-full border border-(color:--line) bg-(color:--bg) px-3.5 py-1.5 text-sm font-medium">
           Naviswara • Peta &amp; Rute Penerbangan
         </span>
 
@@ -51,13 +53,13 @@
           Tentang Naviswara
         </h1>
 
-        <p class="text-lg leading-relaxed text-[#152D4A]/80">
+        <p class="text-lg leading-relaxed text-(color:--ink)/80">
           Naviswara adalah peta dunia 2D interaktif untuk menjelajahi negara dan bandara,
           melihat destinasi penerbangan, dan merencanakan rute penerbangan simulasi.
         </p>
 
         <a href="index.html"
-           class="inline-flex items-center rounded-xl bg-[#1677FF] px-6 py-3 font-semibold text-white shadow-[0_8px_24px_rgba(21,45,74,0.08)] transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">
+           class="inline-flex items-center rounded-xl bg-(color:--blue) px-6 py-3 font-semibold text-white shadow-[0_8px_24px_rgba(21,45,74,0.08)] transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">
           Jelajahi Peta Sekarang →
         </a>
       </div>
@@ -73,8 +75,8 @@
       <div class="[display:grid] grid-cols-1 gap-6 md:grid-cols-3">
 
         <!-- Fitur 1 -->
-        <article class="flex flex-col gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="flex size-12 items-center justify-center rounded-xl bg-[#58C8F5] text-[#152D4A]" aria-hidden="true">
+        <article class="flex flex-col gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="flex size-12 items-center justify-center rounded-xl bg-(color:--sky) text-[#152D4A]" aria-hidden="true">
             <!-- Globe -->
             <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
@@ -83,14 +85,14 @@
             </svg>
           </div>
           <h3 class="text-lg font-semibold">Eksplorasi Peta &amp; Negara</h3>
-          <p class="leading-relaxed text-[#152D4A]/80">
+          <p class="leading-relaxed text-(color:--ink)/80">
             Peta dunia 2D interaktif dengan pemilihan negara dan cluster marker bandara.
           </p>
         </article>
 
         <!-- Fitur 2 -->
-        <article class="flex flex-col gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="flex size-12 items-center justify-center rounded-xl bg-[#63C7A5] text-[#152D4A]" aria-hidden="true">
+        <article class="flex flex-col gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="flex size-12 items-center justify-center rounded-xl bg-(color:--green) text-[#152D4A]" aria-hidden="true">
             <!-- Route -->
             <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="5" cy="19" r="2"/>
@@ -99,14 +101,14 @@
             </svg>
           </div>
           <h3 class="text-lg font-semibold">Perencana Rute Penerbangan</h3>
-          <p class="leading-relaxed text-[#152D4A]/80">
+          <p class="leading-relaxed text-(color:--ink)/80">
             Visualisasi rute geodesik antarbandara lengkap dengan kalkulasi jarak tempuh.
           </p>
         </article>
 
         <!-- Fitur 3 -->
-        <article class="flex flex-col gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="flex size-12 items-center justify-center rounded-xl bg-[#FFAD5C] text-[#152D4A]" aria-hidden="true">
+        <article class="flex flex-col gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="flex size-12 items-center justify-center rounded-xl bg-(color:--orange) text-[#152D4A]" aria-hidden="true">
             <!-- Ticket -->
             <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
@@ -116,7 +118,7 @@
             </svg>
           </div>
           <h3 class="text-lg font-semibold">Estimasi Durasi &amp; Harga</h3>
-          <p class="leading-relaxed text-[#152D4A]/80">
+          <p class="leading-relaxed text-(color:--ink)/80">
             Panel detail bandara beserta simulasi durasi penerbangan dan perkiraan biaya tiket.
           </p>
         </article>
@@ -133,9 +135,9 @@
       <div class="[display:grid] grid-cols-1 gap-6 md:grid-cols-2">
 
         <!-- Sumber Data -->
-        <article class="flex flex-col gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+        <article class="flex flex-col gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
           <div class="flex items-center gap-3">
-            <div class="flex size-10 items-center justify-center rounded-xl bg-[#B7E3F5] text-[#152D4A]" aria-hidden="true">
+            <div class="flex size-10 items-center justify-center rounded-xl bg-(color:--ocean) text-(color:--ink)" aria-hidden="true">
               <!-- Database -->
               <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <ellipse cx="12" cy="5" rx="8" ry="3"/>
@@ -146,26 +148,26 @@
             <h3 class="text-lg font-semibold">Sumber Data</h3>
           </div>
 
-          <ul role="list" class="flex flex-col gap-3 text-[#152D4A]/80">
+          <ul role="list" class="flex flex-col gap-3 text-(color:--ink)/80">
             <li class="flex items-start gap-3">
-              <span class="mt-2 size-2 shrink-0 rounded-full bg-[#1677FF]" aria-hidden="true"></span>
-              <span><strong class="font-semibold text-[#152D4A]">OurAirports</strong> untuk data bandara (contoh data di <code class="rounded-md bg-[#F5F8FC] px-1.5 py-0.5 text-sm">data/airports.json</code>).</span>
+              <span class="mt-2 size-2 shrink-0 rounded-full bg-(color:--blue)" aria-hidden="true"></span>
+              <span><strong class="font-semibold text-(color:--ink)">OurAirports</strong> untuk data bandara (contoh data di <code class="rounded-md bg-(color:--bg) px-1.5 py-0.5 text-sm">data/airports.json</code>).</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="mt-2 size-2 shrink-0 rounded-full bg-[#63C7A5]" aria-hidden="true"></span>
-              <span><strong class="font-semibold text-[#152D4A]">Natural Earth</strong> untuk batas negara dalam format GeoJSON.</span>
+              <span class="mt-2 size-2 shrink-0 rounded-full bg-(color:--green)" aria-hidden="true"></span>
+              <span><strong class="font-semibold text-(color:--ink)">Natural Earth</strong> untuk batas negara dalam format GeoJSON.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="mt-2 size-2 shrink-0 rounded-full bg-[#58C8F5]" aria-hidden="true"></span>
-              <span><strong class="font-semibold text-[#152D4A]">Esri World Street Map &amp; Leaflet</strong> untuk peta dasar dan tampilan peta interaktif.</span>
+              <span class="mt-2 size-2 shrink-0 rounded-full bg-(color:--sky)" aria-hidden="true"></span>
+              <span><strong class="font-semibold text-(color:--ink)">Esri World Street Map &amp; Leaflet</strong> untuk peta dasar dan tampilan peta interaktif.</span>
             </li>
           </ul>
         </article>
 
         <!-- Catatan Penting -->
-        <aside role="note" class="flex flex-col gap-4 rounded-2xl border border-[#FFAD5C] bg-[#FFD66B]/25 p-6">
+        <aside role="note" class="flex flex-col gap-4 rounded-2xl border border-(color:--orange) bg-(color:--yellow)/25 p-6">
           <div class="flex items-center gap-3">
-            <div class="flex size-10 items-center justify-center rounded-xl bg-[#FFAD5C] text-[#152D4A]" aria-hidden="true">
+            <div class="flex size-10 items-center justify-center rounded-xl bg-(color:--orange) text-[#152D4A]" aria-hidden="true">
               <!-- Info -->
               <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"/>
@@ -192,33 +194,33 @@
       <div class="flex flex-col gap-1">
         <h2 id="judul-tim" class="text-2xl font-semibold tracking-tight">Tim Pengembang</h2>
         <!-- EDIT: replace [Nama Kelompok] with your group name -->
-        <p class="text-[#152D4A]/80">Dikembangkan oleh Kelompok [Nama Kelompok]</p>
+        <p class="text-(color:--ink)/80">Dikembangkan oleh Kelompok [Nama Kelompok]</p>
       </div>
 
       <ul role="list" class="[display:grid] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
         <!-- ===== Anggota 1 =====
             EDIT: photo path, alt text (use the real name), name, role, GitHub username -->
-        <li class="flex flex-col items-center gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#B7E3F5] to-[#1677FF] text-[#152D4A] ring-4 ring-[#B7E3F5]">
+        <li class="flex flex-col items-center gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-(color:--ocean) to-(color:--blue) text-(color:--ink) ring-4 ring-(color:--ocean)">
             <!-- Fallback icon (visible only if the photo is missing) -->
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <!-- Real photo -->
-            <img src="assets/images/anggota-1.jpg" alt="Foto Nama Anggota 1" width="112" height="112" loading="lazy"
+            <img src="img/team/anggota-1.jpg" alt="Foto Nama Anggota 1" width="112" height="112" loading="lazy"
                 onerror="this.remove()"
                 class="absolute inset-0 size-full object-cover object-top">
           </div>
           <div class="flex flex-col gap-1">
-            <h3 class="text-lg font-semibold">Athaya Ramadhan Yocendra</h3>
-            <p class="text-sm font-medium text-[#152D4A]/80">Project Lead &amp; Map Integration</p>
-            <a href="https://github.com/Transfroms" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-[#152D4A]/70 underline-offset-4 transition-colors hover:text-[#1677FF] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">@Transfroms</a>
+            <h3 class="text-lg font-semibold">Nama Anggota 1</h3>
+            <p class="text-sm font-medium text-(color:--ink)/80">Project Lead &amp; Map Integration</p>
+            <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
+              class="text-sm text-(color:--ink)/70 underline-offset-4 transition-colors hover:text-(color:--blue) hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">@username</a>
           </div>
         </li>
 
         <!-- ===== Anggota 2 ===== -->
-        <li class="flex flex-col items-center gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#B7E3F5] to-[#1677FF] text-[#152D4A] ring-4 ring-[#B7E3F5]">
+        <li class="flex flex-col items-center gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-(color:--ocean) to-(color:--blue) text-(color:--ink) ring-4 ring-(color:--ocean)">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <img src="img/team/anggota-2.jpg" alt="Foto Nama Anggota 2" width="112" height="112" loading="lazy"
                 onerror="this.remove()"
@@ -226,15 +228,15 @@
           </div>
           <div class="flex flex-col gap-1">
             <h3 class="text-lg font-semibold">Nama Anggota 2</h3>
-            <p class="text-sm font-medium text-[#152D4A]/80">Frontend &amp; UI/UX</p>
+            <p class="text-sm font-medium text-(color:--ink)/80">Frontend &amp; UI/UX</p>
             <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-[#152D4A]/70 underline-offset-4 transition-colors hover:text-[#1677FF] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">@username</a>
+              class="text-sm text-(color:--ink)/70 underline-offset-4 transition-colors hover:text-(color:--blue) hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">@username</a>
           </div>
         </li>
 
         <!-- ===== Anggota 3 ===== -->
-        <li class="flex flex-col items-center gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#B7E3F5] to-[#1677FF] text-[#152D4A] ring-4 ring-[#B7E3F5]">
+        <li class="flex flex-col items-center gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-(color:--ocean) to-(color:--blue) text-(color:--ink) ring-4 ring-(color:--ocean)">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <img src="img/team/anggota-3.jpg" alt="Foto Nama Anggota 3" width="112" height="112" loading="lazy"
                 onerror="this.remove()"
@@ -242,15 +244,15 @@
           </div>
           <div class="flex flex-col gap-1">
             <h3 class="text-lg font-semibold">Nama Anggota 3</h3>
-            <p class="text-sm font-medium text-[#152D4A]/80">Flight Route &amp; Data</p>
+            <p class="text-sm font-medium text-(color:--ink)/80">Flight Route &amp; Data</p>
             <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-[#152D4A]/70 underline-offset-4 transition-colors hover:text-[#1677FF] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">@username</a>
+              class="text-sm text-(color:--ink)/70 underline-offset-4 transition-colors hover:text-(color:--blue) hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">@username</a>
           </div>
         </li>
 
         <!-- ===== Anggota 4 ===== -->
-        <li class="flex flex-col items-center gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#B7E3F5] to-[#1677FF] text-[#152D4A] ring-4 ring-[#B7E3F5]">
+        <li class="flex flex-col items-center gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-(color:--ocean) to-(color:--blue) text-(color:--ink) ring-4 ring-(color:--ocean)">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <img src="img/team/anggota-4.jpg" alt="Foto Nama Anggota 4" width="112" height="112" loading="lazy"
                 onerror="this.remove()"
@@ -258,15 +260,15 @@
           </div>
           <div class="flex flex-col gap-1">
             <h3 class="text-lg font-semibold">Nama Anggota 4</h3>
-            <p class="text-sm font-medium text-[#152D4A]/80">About Page &amp; Styling</p>
+            <p class="text-sm font-medium text-(color:--ink)/80">About Page &amp; Styling</p>
             <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-[#152D4A]/70 underline-offset-4 transition-colors hover:text-[#1677FF] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">@username</a>
+              class="text-sm text-(color:--ink)/70 underline-offset-4 transition-colors hover:text-(color:--blue) hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">@username</a>
           </div>
         </li>
 
         <!-- ===== Anggota 5 ===== -->
-        <li class="flex flex-col items-center gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#B7E3F5] to-[#1677FF] text-[#152D4A] ring-4 ring-[#B7E3F5]">
+        <li class="flex flex-col items-center gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-(color:--ocean) to-(color:--blue) text-(color:--ink) ring-4 ring-(color:--ocean)">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <img src="img/team/anggota-5.jpg" alt="Foto Nama Anggota 5" width="112" height="112" loading="lazy"
                 onerror="this.remove()"
@@ -274,15 +276,15 @@
           </div>
           <div class="flex flex-col gap-1">
             <h3 class="text-lg font-semibold">Nama Anggota 5</h3>
-            <p class="text-sm font-medium text-[#152D4A]/80">Search &amp; Airport Detail</p>
+            <p class="text-sm font-medium text-(color:--ink)/80">Search &amp; Airport Detail</p>
             <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-[#152D4A]/70 underline-offset-4 transition-colors hover:text-[#1677FF] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">@username</a>
+              class="text-sm text-(color:--ink)/70 underline-offset-4 transition-colors hover:text-(color:--blue) hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">@username</a>
           </div>
         </li>
 
         <!-- ===== Anggota 6 ===== -->
-        <li class="flex flex-col items-center gap-4 rounded-2xl border border-[#B7E3F5] bg-white p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
-          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#B7E3F5] to-[#1677FF] text-[#152D4A] ring-4 ring-[#B7E3F5]">
+        <li class="flex flex-col items-center gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 text-center shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <div class="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-(color:--ocean) to-(color:--blue) text-(color:--ink) ring-4 ring-(color:--ocean)">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <img src="img/team/anggota-6.jpg" alt="Foto Nama Anggota 6" width="112" height="112" loading="lazy"
                 onerror="this.remove()"
@@ -290,9 +292,9 @@
           </div>
           <div class="flex flex-col gap-1">
             <h3 class="text-lg font-semibold">Nama Anggota 6</h3>
-            <p class="text-sm font-medium text-[#152D4A]/80">Testing &amp; Documentation</p>
+            <p class="text-sm font-medium text-(color:--ink)/80">Testing &amp; Documentation</p>
             <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-[#152D4A]/70 underline-offset-4 transition-colors hover:text-[#1677FF] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#152D4A]">@username</a>
+              class="text-sm text-(color:--ink)/70 underline-offset-4 transition-colors hover:text-(color:--blue) hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">@username</a>
           </div>
         </li>
 
@@ -319,7 +321,6 @@
     </div>
   </footer>
 
-  <!-- Renders the nav into #nav (kept) -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261206"></script>
 </body>
 </html>

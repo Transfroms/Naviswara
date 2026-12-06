@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plan Your Trip | Naviswara</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=20261206">
-  <link rel="stylesheet" href="css/plan-trip.css?v=20261208">
-  <link rel="stylesheet" href="css/responsive.css?v=20261206">
+  <link rel="stylesheet" href="css/style.css?v=20261209">
+  <link rel="stylesheet" href="css/plan-trip.css?v=20261209">
+  <link rel="stylesheet" href="css/responsive.css?v=20261209">
+  <script src="js/theme.js?v=20261209"></script>
+  <link rel="stylesheet" href="css/theme.css?v=20261209">
 </head>
 <body data-page="plan">
   <header id="nav"></header>
@@ -22,19 +24,14 @@
           <h2>Mau terbang ke mana?</h2>
           <p class="sub">Pilih rute dan tanggal. Harga dan durasi adalah simulasi, bukan tiket real-time.</p>
           <form id="plan">
-            <div class="seg" id="trip-seg"><button type="button" class="sel" data-trip="one">Sekali Jalan</button><button type="button" data-trip="round">Pulang Pergi</button><button type="button" data-trip="multi">Multi kota</button></div>
-            <div id="single-route" class="route-grid">
+            <div class="seg" id="trip-seg"><button type="button" class="sel" data-trip="one">Sekali Jalan</button><button type="button" data-trip="round">Pulang Pergi</button></div>
+            <div class="route-grid">
               <div><label for="fc">Negara keberangkatan</label><select id="fc" class="field"></select><label for="fa">Bandara keberangkatan</label><select id="fa" class="field"></select></div>
               <button type="button" id="swap" class="swap" aria-label="Tukar bandara">↔</button>
               <div><label for="tc">Negara tujuan</label><select id="tc" class="field"></select><label for="ta">Bandara tujuan</label><select id="ta" class="field"></select></div>
             </div>
-            <div id="multi-wrap" class="multi-wrap hidden">
-              <div id="multi-legs"></div>
-              <small class="muted">Atur 2 sampai 5 penerbangan untuk rute multi kota.</small>
-              <button type="button" id="add-leg" class="btn ghost add-leg">+ Tambah kota</button>
-            </div>
             <div class="row3">
-              <div id="single-datewrap"><label for="date">Tanggal berangkat</label><input type="date" id="date" class="field" required></div>
+              <div><label for="date">Tanggal berangkat</label><input type="date" id="date" class="field" required></div>
               <div id="retwrap" class="hidden"><label for="ret">Tanggal pulang</label><input type="date" id="ret" class="field"></div>
               <div><label for="pax">Penumpang</label><div class="qty"><button type="button" data-d="-1" aria-label="Kurangi">−</button><input type="number" id="pax" class="field" min="1" max="9" value="1" required><button type="button" data-d="1" aria-label="Tambah">+</button></div></div>
               <div><label for="cls">Kelas</label><select id="cls" class="field"><option value="economy">Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option><option value="first">First Class</option></select></div>
@@ -74,7 +71,7 @@
   <script src="js/airports.js"></script>
   <script src="js/price-estimator.js"></script>
   <script src="js/map.js"></script>
-  <script src="js/flight-planner.js?v=20261208"></script>
+  <script src="js/flight-planner.js?v=20261207"></script>
   <script src="js/main.js?v=20261206"></script>
 </body>
 </html>

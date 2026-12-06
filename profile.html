@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile | Naviswara</title>
-  <link rel="stylesheet" href="css/style.css?v=20261206">
-  <link rel="stylesheet" href="css/account.css">
-  <link rel="stylesheet" href="css/responsive.css?v=20261206">
+  <link rel="stylesheet" href="css/style.css?v=20261209">
+  <link rel="stylesheet" href="css/account.css?v=20261209">
+  <link rel="stylesheet" href="css/responsive.css?v=20261209">
+  <script src="js/theme.js?v=20261209"></script>
+  <link rel="stylesheet" href="css/theme.css?v=20261209">
 </head>
-<body data-page="static">
+<body data-page="static" data-acct="profile">
   <header id="nav"></header>
   <script src="js/navbar.js?v=20261206"></script>
-  <main class="page account-page">
+  <main class="page account-page"><div id="acct">
     <h1>Profile</h1>
     <p class="account-intro">Kelola informasi akun perjalananmu.</p>
     <section class="card account-empty">
       <div class="account-empty-icon" aria-hidden="true">◉</div>
       <h2>Belum login</h2>
       <p>Login atau buat akun untuk melihat dan mengelola profilmu.</p>
-      <div class="account-actions">
-        <a class="account-primary" href="login.html">Login</a>
-        <a class="account-secondary" href="signup.html">Sign up</a>
-      </div>
+      <div class="account-actions"><a class="account-primary" href="login.html?next=profile.html">Login</a><a class="account-secondary" href="signup.html">Sign up</a></div>
     </section>
-  </main>
+  </div></main>
   <script src="js/main.js?v=20261206"></script>
+  <script src="js/account.js?v=20261209"></script>
 </body>
 </html>

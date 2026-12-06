@@ -34,6 +34,20 @@
   document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
+  try { // status login Supabase (sesi disimpan supabase-js di localStorage)
+    const key = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k)), u = key && (JSON.parse(localStorage.getItem(key)) || {}).user;
+    if (u && u.email) {
+      const nm = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
+      toggle.firstChild.textContent = '♙ ' + nm.split(' ')[0] + ' ';
+      popup.querySelector('.account-popup-auth').innerHTML = '<a role="menuitem" href="profile.html">Profil</a><a role="menuitem" href="#" id="nv-out">Logout</a>';
+      popup.querySelector('#nv-out').onclick = async e => {
+        e.preventDefault();
+        try { await (await import('./supabaseClient.js')).supabase.auth.signOut(); } catch (err) { Object.keys(localStorage).filter(k => /^sb-.+-auth-token$/.test(k)).forEach(k => localStorage.removeItem(k)); }
+        location.href = 'login.html';
+      };
+    }
+  } catch (e) { /* abaikan */ }
+
   // Tinggi navbar yang sebenarnya, dipakai CSS agar tinggi peta selalu pas di semua layar.
   const setH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
   setH();

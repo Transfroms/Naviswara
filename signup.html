@@ -4,33 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign up | Naviswara</title>
-  <link rel="stylesheet" href="css/style.css?v=20261206">
-  <link rel="stylesheet" href="css/account.css">
-  <link rel="stylesheet" href="css/responsive.css?v=20261206">
+  <link rel="stylesheet" href="css/style.css?v=20261209">
+  <link rel="stylesheet" href="css/account.css?v=20261209">
+  <link rel="stylesheet" href="css/responsive.css?v=20261209">
+  <script src="js/theme.js?v=20261209"></script>
+  <link rel="stylesheet" href="css/theme.css?v=20261209">
 </head>
-<body data-page="static">
+<body data-page="static" data-acct="signup">
   <header id="nav"></header>
   <script src="js/navbar.js?v=20261206"></script>
   <main class="page account-page">
     <section class="card account-card">
-      <form class="account-form">
-        <h1>Sign up</h1>
-        <p>Buat akun Naviswara untuk menyimpan rencana perjalananmu.</p>
-        <label>Nama
-          <input type="text" autocomplete="name" placeholder="Nama lengkap" disabled>
-        </label>
-        <label>Email
-          <input type="email" autocomplete="email" placeholder="nama@email.com" disabled>
-        </label>
-        <label>Password
-          <input type="password" autocomplete="new-password" placeholder="Buat password" disabled>
-        </label>
-        <button class="btn" type="button" disabled>Sign up belum tersedia</button>
-        <p class="account-notice">Fitur akun belum terhubung, jadi pendaftaran belum dapat digunakan.</p>
+      <form class="account-form" id="signup-form" novalidate>
+        <div class="acc-badge" aria-hidden="true">✦</div>
+        <h1>Buat akun Naviswara</h1>
+        <p>Simpan preferensi dan rencana perjalananmu di satu tempat.</p>
+        <label>Nama<input id="name" type="text" autocomplete="name" placeholder="Nama lengkap"></label>
+        <label>Email<input id="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+        <label>Password<span class="pw"><input id="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"><button type="button" class="pw-toggle">Lihat</button></span></label>
+        <div class="meter" id="meter" data-s="0"><i></i></div><small id="meter-label" class="meter-label">Minimal 8 karakter</small>
+        <label>Ulangi password<span class="pw"><input id="confirm" type="password" autocomplete="new-password" placeholder="Ulangi password"><button type="button" class="pw-toggle">Lihat</button></span></label>
+        <p class="form-error" id="err" role="alert"></p>
+        <button class="btn" type="submit">Sign up</button>
+        <p class="account-notice">Mode demo: akun disimpan di browser ini saja, bukan di server.</p>
         <p class="account-switch">Sudah punya akun? <a href="login.html">Login</a></p>
       </form>
     </section>
   </main>
   <script src="js/main.js?v=20261206"></script>
+  <script src="js/account.js?v=20261209"></script>
 </body>
 </html>

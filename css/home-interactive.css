@@ -2,8 +2,8 @@
 .flight-search-card { animation: fs-in .5s cubic-bezier(.2,.8,.2,1) backwards; }
 @keyframes fs-in { from { opacity: 0; transform: translate(-50%, -14px); } }
 .airport-input, .date-field { transition: border-color .15s, box-shadow .15s; }
-.airport-input.is-active, .date-field:focus-within { border-color: #079bf0; box-shadow: 0 0 0 3px rgba(7,155,240,.2); }
-.airport-input.is-active small { color: #0878d1; }
+.airport-input.is-active, .date-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent); }
+.airport-input.is-active small { color: var(--accent-d); }
 .swap-airports { transition: transform .35s; }
 .swap-airports.flipped { transform: rotate(180deg); }
 .flight-submit { transition: transform .15s, background .15s; }
@@ -12,8 +12,8 @@
 @keyframes fs-shake { 20%,60% { translate: -5px 0; } 40%,80% { translate: 5px 0; } }
 .flight-inspiration { flex-wrap: wrap; }
 .fs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
-.fs-chips button { border: 1px solid #cfe3f1; background: #fff; color: #0878d1; border-radius: 99px; padding: 5px 12px; font: 600 .82rem system-ui, sans-serif; cursor: pointer; transition: background .15s; }
-.fs-chips button:hover { background: #e5f4ff; }
+.fs-chips button { border: 1px solid var(--line); background: #fff; color: var(--accent-d); border-radius: 99px; padding: 5px 12px; font: 600 .82rem system-ui, sans-serif; cursor: pointer; transition: background .15s; }
+.fs-chips button:hover { background: var(--accent-l); }
 .route-chip { position: absolute; left: 50%; bottom: 24px; z-index: 900; display: flex; align-items: baseline; gap: 14px; padding: 12px 20px; background: var(--navy); color: #fff; border-radius: 16px; box-shadow: var(--sh); white-space: nowrap; opacity: 0; translate: -50% 16px; pointer-events: none; transition: opacity .3s, translate .3s; }
 .route-chip.show { opacity: 1; translate: -50% 0; }
 .route-chip b { font-size: 1.2rem; }

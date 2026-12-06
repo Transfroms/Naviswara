@@ -1,0 +1,21 @@
+/* Tema: terang/gelap + warna aksen. Diatur dari halaman Setting lewat js/theme.js (atribut data-* di <html>). */
+:root{--surface:#fff;--ink:#152D4A;--muted:#64748b;--line:#dce8f0;--accent:#079bf0;--accent-d:#0878d1;
+  --accent-l:color-mix(in srgb,var(--accent) 16%,var(--surface));--tint:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+html[data-accent=green]{--blue:#12a37a;--sky:#6dd3b0;--accent:#14b886;--accent-d:#0b8a64}
+html[data-accent=violet]{--blue:#6d4aff;--sky:#a99bff;--accent:#7c5cff;--accent-d:#5b3fd6}
+html[data-accent=orange]{--blue:#e86d0c;--sky:#ffc078;--accent:#f58a1f;--accent-d:#b85a08}
+html[data-accent=pink]{--blue:#d62f72;--sky:#ff9ec4;--accent:#ec4a8a;--accent-d:#b82a65}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1722;--white:#15222f;--surface:#15222f;--ink:#e6eef7;--muted:#9db0c3;--line:#2a3d50;--ocean:#1d3a52;--sh:0 8px 24px rgba(0,0,0,.45);--accent-d:color-mix(in srgb,var(--accent) 62%,#fff)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:var(--surface);color:var(--ink)}
+html[data-theme=dark] ::placeholder{color:var(--muted)}
+html[data-theme=dark] :focus-visible{outline-color:#9fd6ff!important}
+html[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88)}
+html[data-theme=dark] .leaflet-popup-content-wrapper,html[data-theme=dark] .leaflet-popup-tip,html[data-theme=dark] .leaflet-tooltip,html[data-theme=dark] .leaflet-bar a{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .leaflet-bar a:hover{background:var(--tint)}
+html[data-theme=dark] .leaflet-tooltip-top:before{border-top-color:var(--surface)}
+html[data-theme=dark] .leaflet-container .leaflet-control-attribution{background:rgba(21,34,47,.8);color:var(--muted)}
+html[data-theme=dark] .leaflet-container a{color:var(--accent-d)}
+html[data-theme=dark] .notice,html[data-theme=dark] .btn.alt,html[data-theme=dark] .airport-pin,html[data-theme=dark] .country-cluster-count{color:#152D4A}
+html[data-theme=dark] .qr svg{background:#fff}
+html.theme-fade,html.theme-fade *,html.theme-fade *::before{transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s!important}
+html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
