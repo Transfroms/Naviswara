@@ -4,11 +4,38 @@ const form = document.querySelector('[data-auth-form]');
 if (form) {
   const message = form.querySelector('[data-auth-message]');
   const submit = form.querySelector('button[type="submit"]');
+  const nextPage = () => {
+    const next = new URLSearchParams(location.search).get('next');
+    return /^[\w-]+\.html$/.test(next || '') ? next : 'profile.html';
+  };
   const showMessage = (text, error = false) => {
     message.textContent = text;
     message.classList.remove('hidden');
     message.classList.toggle('account-error', error);
   };
+
+  form.querySelectorAll('.pw-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = button.previousElementSibling;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.textContent = show ? 'Sembunyi' : 'Lihat';
+    });
+  });
+
+  if (form.dataset.authForm === 'signup') {
+    const password = form.elements.namedItem('password');
+    const meter = document.getElementById('meter');
+    const meterLabel = document.getElementById('meter-label');
+    const labels = ['Minimal 8 karakter', 'Lemah', 'Cukup', 'Kuat', 'Sangat kuat'];
+    password.addEventListener('input', () => {
+      const value = password.value;
+      const score = (/[a-z]/.test(value) && /[A-Z]/.test(value)) + /\d/.test(value) + /[^\w\s]/.test(value);
+      const strength = value.length < 8 ? 0 : Math.max(1, score);
+      meter.dataset.s = strength;
+      meterLabel.textContent = labels[strength];
+    });
+  }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -23,6 +50,9 @@ if (form) {
     try {
       if (form.dataset.authForm === 'signup') {
         const name = String(values.get('name')).trim();
+        if (name.length < 2) throw new Error('Nama minimal 2 karakter.');
+        if (password.length < 8) throw new Error('Password minimal 8 karakter.');
+        if (password !== values.get('confirm')) throw new Error('Konfirmasi password tidak sama.');
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -33,14 +63,14 @@ if (form) {
         });
         if (error) throw error;
         if (data.session) {
-          location.assign('profile.html');
+          location.assign(nextPage());
           return;
         }
         showMessage('Pendaftaran berhasil. Cek email untuk konfirmasi akun, lalu login.');
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        location.assign('profile.html');
+        location.assign(nextPage());
         return;
       }
     } catch (error) {

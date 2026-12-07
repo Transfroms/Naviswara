@@ -15,7 +15,9 @@ body[data-page="home"] #nav { /* ubah latar, bayangan, atau transparansi navbar 
 .hn-popup > a:hover { background: var(--accent-l); color: var(--accent-d); }
 .hn-popup > a:hover span { color: var(--accent-d); }
 .hn-popup-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding: 10px 4px 2px; border-top: 1px solid var(--line); }
+.hn-popup-auth.logged-in { grid-template-columns: 1fr; }
 .hn-popup-auth a { padding: 9px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); color: var(--accent-d); text-align: center; text-decoration: none; font-size: .9rem; font-weight: 700; }
+.hn-popup-auth.logged-in a { grid-column: 1 / -1; }
 .hn-popup-auth a:last-child { border-color: var(--accent); background: var(--accent); color: #fff; }
 .hn-links a:focus-visible, .hn-account-btn:focus-visible, .hn-popup a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 @media (max-width: 600px) {

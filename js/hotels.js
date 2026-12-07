@@ -39,12 +39,11 @@ hotelForm.addEventListener('submit', event => {
     hotelCheckout.reportValidity();
     return;
   }
-  const search = new URL('https://www.booking.com/searchresults.html');
-  search.searchParams.set('ss', `${hotelLocation.value.trim()}, ${hotelCountry.value.trim()}`);
-  search.searchParams.set('checkin', hotelCheckin.value);
-  search.searchParams.set('checkout', hotelCheckout.value);
-  search.searchParams.set('group_adults', document.getElementById('hotel-guests').value);
-  search.searchParams.set('no_rooms', '1');
-  search.searchParams.set('group_children', '0');
+  const search = new URL('https://www.traveloka.com/en-id/hotel/search');
+  search.searchParams.set('q', `${hotelLocation.value.trim()}, ${hotelCountry.value.trim()}`);
+  search.searchParams.set('checkInDate', hotelCheckin.value);
+  search.searchParams.set('checkOutDate', hotelCheckout.value);
+  search.searchParams.set('numOfAdults', document.getElementById('hotel-guests').value);
+  search.searchParams.set('numOfRooms', '1');
   window.location.assign(search.toString());
 });
