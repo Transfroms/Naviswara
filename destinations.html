@@ -4,25 +4,191 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Destinasi | Naviswara</title>
-  <link rel="stylesheet" href="css/style.css?v=20261210">
-  <link rel="stylesheet" href="css/destinations.css?v=20261209">
-  <link rel="stylesheet" href="css/responsive.css?v=20261209">
+  <meta name="description" content="Jelajahi 975 destinasi pilihan di 195 negara dari Katalog Wisata Dunia 2026 Naviswara.">
+
+  <!-- Tema + stylesheet (sama seperti about.html) -->
   <script src="js/theme.js?v=20261210"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261210">
+  <link rel="stylesheet" href="css/responsive.css?v=20261209">
   <link rel="stylesheet" href="css/theme.css?v=20261210">
+
+  <!-- Tailwind CSS v4 Play CDN (after the stylesheets) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body data-page="static">
+<body data-page="static" class="bg-(color:--bg) text-(color:--ink)">
+
+  <!-- Navbar dirender oleh js/navbar.js (jangan dihapus) -->
   <header id="nav"></header>
   <script src="js/navbar.js?v=20261206"></script>
-  <main class="page">
-    <h1>Destinasi pilihan</h1>
-    <div class="grid">
-<article class="card dest"><div class="pic g1">🌴</div><h3>Bali, Indonesia</h3><span class="tag">Pantai &amp; budaya</span><p>Pura, sawah terasering, dan pantai surfing. Bandara terdekat: DPS.</p><a class="btn" href="index.html?country=ID">Lihat bandara</a></article>
-<article class="card dest"><div class="pic g2">⛩</div><h3>Kyoto, Jepang</h3><span class="tag">Budaya</span><p>Kuil klasik dan kebun tradisional. Bandara terdekat: KIX.</p><a class="btn" href="index.html?country=JP">Lihat bandara</a></article>
-<article class="card dest"><div class="pic g3">🗼</div><h3>Paris, Prancis</h3><span class="tag">Kota &amp; seni</span><p>Museum, kafe, dan arsitektur ikonik. Bandara terdekat: CDG.</p><a class="btn" href="index.html?country=FR">Lihat bandara</a></article>
-<article class="card dest"><div class="pic g1">🏙</div><h3>Sydney, Australia</h3><span class="tag">Alam &amp; kota</span><p>Pelabuhan, pantai kota, dan taman nasional. Bandara terdekat: SYD.</p><a class="btn" href="index.html?country=AU">Lihat bandara</a></article>
-<article class="card dest"><div class="pic g2">🏜</div><h3>Dubai, UEA</h3><span class="tag">Modern</span><p>Gedung pencakar langit dan safari gurun. Bandara terdekat: DXB.</p><a class="btn" href="index.html?country=AE">Lihat bandara</a></article>
-</div>
+
+  <!-- Spacing uses flex + gap and `mx-auto!` because css/style.css has an unlayered `*{margin:0}` -->
+  <main class="max-w-6xl mx-auto! px-6 py-12 flex flex-col gap-10">
+
+    <!-- 1. HERO + STATS -->
+    <section aria-labelledby="judul" class="flex flex-col items-start gap-5 rounded-2xl border border-(color:--line) bg-(color:--surface) p-8 shadow-[0_8px_24px_rgba(21,45,74,0.08)] sm:p-12">
+      <span class="inline-flex items-center rounded-full border border-(color:--line) bg-(color:--bg) px-3.5 py-1.5 text-sm font-medium">Naviswara • Katalog Wisata Dunia 2026</span>
+      <h1 id="judul" class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Jelajahi Destinasi Dunia</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-(color:--ink)/80">Telusuri 975 destinasi pilihan di 195 negara, lalu jadikan inspirasi untuk rute penerbangan berikutnya.</p>
+      <ul role="list" class="flex flex-wrap gap-3 text-sm">
+        <li class="rounded-full bg-(color:--sky)/30 px-4 py-1.5"><strong class="font-bold">195</strong> Negara</li>
+        <li class="rounded-full bg-(color:--green)/30 px-4 py-1.5"><strong class="font-bold">975</strong> Destinasi</li>
+        <li class="rounded-full bg-(color:--yellow)/40 px-4 py-1.5"><strong class="font-bold">6</strong> Kawasan</li>
+        <li class="rounded-full bg-(color:--orange)/30 px-4 py-1.5"><strong class="font-bold">9</strong> Kategori</li>
+      </ul>
+    </section>
+
+    <!-- 2. SEARCH + FILTERS (sticky below the navbar on md+) -->
+    <section aria-label="Pencarian dan filter" class="z-30 flex flex-col gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-4 shadow-[0_8px_24px_rgba(21,45,74,0.08)] md:sticky md:top-16">
+      <div class="flex flex-col gap-3 md:flex-row">
+        <label class="flex-1">
+          <span class="sr-only">Cari negara, ibu kota, atau destinasi</span>
+          <input id="q" type="search" autocomplete="off" placeholder="Cari negara, ibu kota, atau destinasi (mis. Jepang, Tokyo, Raja Ampat)"
+                 class="w-full rounded-xl border-2 border-(color:--line) bg-(color:--surface) px-4 py-2.5 focus:border-(color:--blue) focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">
+        </label>
+        <label>
+          <span class="sr-only">Kategori</span>
+          <select id="cat" class="w-full rounded-xl border-2 border-(color:--line) bg-(color:--surface) px-3 py-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink) md:w-56">
+            <option value="">Semua kategori</option>
+          </select>
+        </label>
+        <button id="reset" type="button" hidden class="js-reset rounded-xl border-2 border-(color:--orange) bg-(color:--yellow)/25 px-4 py-2.5 font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">Reset Filter</button>
+      </div>
+      <div id="pills" role="group" aria-label="Filter kawasan" class="flex gap-2 overflow-x-auto pb-1"></div>
+      <p id="count" aria-live="polite" class="text-sm text-(color:--ink)/70"></p>
+    </section>
+
+    <!-- 3. COUNTRY CARDS -->
+    <section aria-label="Daftar negara" class="flex flex-col gap-8">
+      <div id="list" class="[display:grid] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+
+      <div id="empty" hidden class="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-(color:--line) bg-(color:--surface) p-10 text-center">
+        <p class="text-lg font-semibold">Tidak ada destinasi yang cocok</p>
+        <p class="text-(color:--ink)/70">Coba kata kunci lain atau hapus filter yang aktif.</p>
+        <button type="button" class="js-reset rounded-xl bg-(color:--blue) px-5 py-2.5 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">Reset Filter</button>
+      </div>
+
+      <div id="moreWrap" class="flex justify-center">
+        <button id="more" type="button" class="rounded-xl bg-(color:--blue) px-6 py-3 font-semibold text-white shadow-[0_8px_24px_rgba(21,45,74,0.08)] transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">Muat Lebih Banyak</button>
+      </div>
+    </section>
+
+    <!-- 4. CATATAN & SUMBER RUJUKAN -->
+    <section aria-labelledby="judul-catatan" class="flex flex-col gap-6">
+      <h2 id="judul-catatan" class="text-2xl font-semibold tracking-tight">Catatan Perjalanan &amp; Sumber Rujukan</h2>
+      <div class="[display:grid] grid-cols-1 gap-6 md:grid-cols-2">
+        <aside role="note" class="flex flex-col gap-3 rounded-2xl border border-(color:--orange) bg-(color:--yellow)/25 p-6">
+          <h3 class="text-lg font-semibold">Catatan Penting</h3>
+          <p class="leading-relaxed">Daftar destinasi merupakan rekomendasi awal untuk inspirasi perjalanan. Periksa informasi keamanan, visa, dan regulasi terbaru dari Kementerian Luar Negeri RI atau otoritas setempat sebelum berangkat.</p>
+        </aside>
+        <article class="flex flex-col gap-3 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">
+          <h3 class="text-lg font-semibold">Sumber Rujukan</h3>
+          <ul role="list" class="flex flex-col gap-3 text-(color:--ink)/80">
+            <li><a href="https://research.un.org/en/unmembers" target="_blank" rel="noopener noreferrer" class="font-semibold text-(color:--ink) underline underline-offset-4 hover:text-(color:--blue)">United Nations</a>: 193 negara anggota dan 2 pengamat nonanggota.</li>
+            <li><a href="https://whc.unesco.org/en/list" target="_blank" rel="noopener noreferrer" class="font-semibold text-(color:--ink) underline underline-offset-4 hover:text-(color:--blue)">UNESCO World Heritage Centre</a>: rujukan situs warisan budaya dan alam. Tidak semua destinasi adalah Situs Warisan Dunia.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
   </main>
+
+  <!-- 5. FOOTER (div instead of <nav>: style.css styles every <nav> as the sticky top bar) -->
+  <footer class="bg-[#152D4A] text-[#F5F8FC]">
+    <div class="max-w-6xl mx-auto! px-6 py-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <p class="text-sm">&copy; 2026 Naviswara</p>
+      <div role="navigation" aria-label="Navigasi footer" class="flex items-center gap-6 text-sm">
+        <a href="index.html" class="underline-offset-4 hover:text-white hover:underline">Beranda</a>
+        <a href="destinations.html" aria-current="page" class="font-semibold text-[#B7E3F5] underline-offset-4 hover:underline">Destinasi</a>
+        <a href="about.html" class="underline-offset-4 hover:text-white hover:underline">Tentang</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dataset first, then the page script, then the shared script -->
+  <script src="js/destinations.js?v=20261207"></script>
+  <script>
+  (function () {
+    var D = window.DESTINATIONS_DATA || [], PAGE = 12;
+    var REG = ['Asia', 'Eropa', 'Afrika', 'Amerika Utara dan Karibia', 'Amerika Selatan', 'Oseania'];
+    var CAT = Array.from(new Set(D.flatMap(function (c) { return c.destinations.map(function (d) { return d.category; }); }))).sort(function (a, b) { return a.localeCompare(b, 'id'); });
+    var CC = { 'Alam': 'bg-(color:--green)/25', 'Warisan budaya': 'bg-(color:--yellow)/40', 'Pantai dan bahari': 'bg-(color:--sky)/30', 'Kota dan arsitektur': 'bg-(color:--ocean)/60', 'Religi': 'bg-(color:--orange)/30', 'Petualangan': 'bg-(color:--blue)/15', 'Museum dan edukasi': 'bg-(color:--sky)/15', 'Satwa dan konservasi': 'bg-(color:--green)/45', 'Sejarah dan budaya': 'bg-(color:--yellow)/70' };
+    var S = { q: '', reg: 'Semua', cat: '', n: PAGE };
+    var $ = function (id) { return document.getElementById(id); };
+    var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
+
+    if (!D.length) {
+      console.error('Naviswara: js/destinations.js tidak termuat (window.DESTINATIONS_DATA kosong).');
+      $('count').textContent = 'Data destinasi gagal dimuat.';
+      $('list').innerHTML = '<p class="rounded-2xl border border-(color:--orange) bg-(color:--yellow)/25 p-6 md:col-span-2 lg:col-span-3">Data destinasi gagal dimuat. Pastikan file <code>js/destinations.js</code> ada (satu folder dengan <code>airports.js</code>), lalu muat ulang dengan Ctrl+F5.</p>';
+      $('moreWrap').hidden = true;
+      return;
+    }
+
+    // Search index: country, capital, destination names and locations
+    D.forEach(function (c) {
+      c._k = norm([c.country, c.capital].concat(c.destinations.map(function (d) { return d.name + ' ' + d.location; })).join(' | '));
+    });
+
+    var PILL = 'shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink) ';
+    function pills() {
+      $('pills').innerHTML = ['Semua'].concat(REG).map(function (r) {
+        var on = S.reg === r;
+        return '<button type="button" data-r="' + esc(r) + '" aria-pressed="' + on + '" class="' + PILL +
+          (on ? 'border-(color:--blue) bg-(color:--blue) text-white' : 'border-(color:--line) bg-(color:--surface) hover:bg-(color:--ocean)/40') + '">' + esc(r) + '</button>';
+      }).join('');
+    }
+
+    function row(d) {
+      var m = S.cat && d.category === S.cat;
+      return '<li title="' + esc(d.description) + '" class="flex flex-col gap-1 rounded-xl px-3 py-2 ' + (m ? 'bg-(color:--yellow)/30' : 'bg-(color:--bg)') + '">' +
+        '<div class="flex items-start justify-between gap-2"><span class="text-sm font-semibold">' + esc(d.name) + '</span>' +
+        '<span class="shrink-0 rounded-full px-2 py-0.5 text-xs ' + (CC[d.category] || 'bg-(color:--ocean)/50') + '">' + esc(d.category) + '</span></div>' +
+        '<span class="text-xs text-(color:--ink)/70">' + esc(d.location) + '</span></li>';
+    }
+
+    function card(c) {
+      return '<article class="flex flex-col gap-4 rounded-2xl border border-(color:--line) bg-(color:--surface) p-6 shadow-[0_8px_24px_rgba(21,45,74,0.08)]">' +
+        '<header class="flex flex-col gap-2"><h3 class="text-xl font-bold text-(color:--ink)">' + esc(c.country) + '</h3>' +
+        '<div class="flex flex-wrap items-center gap-2"><p class="text-sm text-(color:--ink)/70">Ibu kota: ' + esc(c.capital) + '</p>' +
+        '<span class="rounded-full bg-(color:--ocean)/50 px-2.5 py-0.5 text-xs font-medium">' + esc(c.region) + '</span></div></header>' +
+        '<ul role="list" class="flex flex-1 flex-col gap-1.5">' + c.destinations.map(row).join('') + '</ul>' +
+        '<a href="index.html?country=' + c.code + '" class="inline-flex w-fit items-center text-sm font-semibold text-(color:--blue) underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--ink)">Cari Rute Penerbangan →</a>' +
+        '</article>';
+    }
+
+    function filtered() {
+      var q = norm(S.q.trim());
+      return D.filter(function (c) {
+        return (S.reg === 'Semua' || c.region === S.reg) &&
+          (!S.cat || c.destinations.some(function (d) { return d.category === S.cat; })) &&
+          (!q || c._k.indexOf(q) > -1);
+      });
+    }
+
+    function render() {
+      var f = filtered(), show = f.slice(0, S.n);
+      var dn = S.cat ? f.reduce(function (a, c) { return a + c.destinations.filter(function (d) { return d.category === S.cat; }).length; }, 0) : f.length * 5;
+      $('list').innerHTML = show.map(card).join('');
+      $('count').textContent = 'Menampilkan ' + show.length + ' dari ' + f.length + ' negara • ' + dn + ' destinasi';
+      $('empty').hidden = f.length > 0;
+      $('moreWrap').hidden = show.length >= f.length;
+      $('reset').hidden = !(S.q || S.cat || S.reg !== 'Semua');
+      pills();
+    }
+
+    function resetAll() { S.q = ''; S.reg = 'Semua'; S.cat = ''; S.n = PAGE; $('q').value = ''; $('cat').value = ''; render(); }
+
+    $('cat').innerHTML += CAT.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+    var t;
+    $('q').addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { S.q = e.target.value; S.n = PAGE; render(); }, 150); });
+    $('cat').addEventListener('change', function (e) { S.cat = e.target.value; S.n = PAGE; render(); });
+    $('pills').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.reg = b.dataset.r; S.n = PAGE; render(); } });
+    $('more').addEventListener('click', function () { S.n += PAGE; render(); });
+    document.querySelectorAll('.js-reset').forEach(function (b) { b.addEventListener('click', resetAll); });
+    render();
+  })();
+  </script>
   <script src="js/main.js?v=20261206"></script>
 </body>
 </html>
