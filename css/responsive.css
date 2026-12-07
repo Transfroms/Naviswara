@@ -13,7 +13,6 @@
   .account-popup { right: 0; width: min(250px, calc(100vw - 20px)); }
   .search { left: 52px; width: calc(100% - 64px); }
   .map-wrap { height: calc(100vh - var(--nav-h, 76px)); height: calc(100dvh - var(--nav-h, 76px)); min-height: 420px; }
-  #reset { bottom: 12px; left: 8px; }
   .legend { bottom: 12px; right: 8px; padding: 8px; font-size: .75rem; }
   .legend i { margin-left: 4px; margin-right: 4px; }
   .grid { grid-template-columns: 1fr; padding: 12px 0; }

@@ -125,6 +125,7 @@ const configureCountrySelect = select => {
     airportField.value = '';
     airportField.dataset.iata = '';
     airportField.parentElement.querySelector('small').textContent = 'Klik bandara di peta untuk memilih';
+    if (select.value) setFlightCardCollapsed(true);
     document.dispatchEvent(new CustomEvent('world-traveler:country-selected', { detail: { cc: select.value, slot } }));
   };
 };

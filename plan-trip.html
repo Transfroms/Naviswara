@@ -6,8 +6,8 @@
   <title>Plan Your Trip | Naviswara</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css?v=20261210">
-  <link rel="stylesheet" href="css/plan-trip.css?v=20261210">
-  <link rel="stylesheet" href="css/responsive.css?v=20261209">
+  <link rel="stylesheet" href="css/plan-trip.css?v=20261211">
+  <link rel="stylesheet" href="css/responsive.css?v=20261211">
   <script src="js/theme.js?v=20261210"></script>
   <link rel="stylesheet" href="css/theme.css?v=20261210">
 </head>
@@ -24,12 +24,17 @@
           <h2>Mau terbang ke mana?</h2>
           <p class="sub">Pilih rute dan tanggal. Harga dan durasi adalah simulasi, bukan tiket real-time.</p>
           <form id="plan">
-            <div class="seg" id="trip-seg"><button type="button" class="sel" data-trip="one">Sekali Jalan</button><button type="button" data-trip="round">Pulang Pergi</button></div>
+            <div class="seg" id="trip-seg"><button type="button" class="sel" data-trip="one">Sekali Jalan</button><button type="button" data-trip="round">Pulang Pergi</button><button type="button" data-trip="multi">Multi-kota</button></div>
             <div class="route-grid">
               <div><label for="fc">Negara keberangkatan</label><select id="fc" class="field"></select><label for="fa">Bandara keberangkatan</label><select id="fa" class="field"></select></div>
               <button type="button" id="swap" class="swap" aria-label="Tukar bandara">↔</button>
               <div><label for="tc">Negara tujuan</label><select id="tc" class="field"></select><label for="ta">Bandara tujuan</label><select id="ta" class="field"></select></div>
             </div>
+            <section id="multi-city-wrap" class="multi-city-wrap hidden" aria-label="Rute lanjutan multi-kota">
+              <div id="multi-city-stops"></div>
+              <button type="button" id="add-multi-city" class="btn ghost">+ Tambah kota</button>
+              <p class="muted">Setiap kota lanjutan menjadi tujuan untuk segmen berikutnya. Maksimal 5 segmen.</p>
+            </section>
             <div class="row3">
               <div><label for="date">Tanggal berangkat</label><input type="date" id="date" class="field" required></div>
               <div id="retwrap" class="hidden"><label for="ret">Tanggal pulang</label><input type="date" id="ret" class="field"></div>
@@ -54,7 +59,8 @@
         </section>
         <section class="step" data-step="3">
           <h2>Pilih pembayaran</h2>
-          <p class="sub">Ini simulasi. Tidak ada uang atau data kartu yang diproses.</p>
+          <p class="sub">Pembayaran di Naviswara tetap simulasi. Untuk pemesanan sebenarnya, lanjutkan di Traveloka dan masukkan ulang rute serta detail perjalanan di sana.</p>
+          <p><a class="btn ghost" href="https://www.traveloka.com/en-id/flight" target="_blank" rel="noopener noreferrer">Cari dan pesan di Traveloka</a></p>
           <div id="methods" class="methods"></div><div id="pd"></div>
           <div class="nav-row"><button class="btn ghost" type="button" data-back>Kembali</button><button class="btn" id="pay" type="button">Bayar</button></div>
         </section>
@@ -70,8 +76,8 @@
   <script src="data/airports.js"></script>
   <script src="js/airports.js"></script>
   <script src="js/price-estimator.js"></script>
-  <script src="js/map.js?v=20261210"></script>
-  <script src="js/flight-planner.js?v=20261210"></script>
+  <script src="js/map.js?v=20261211"></script>
+  <script src="js/flight-planner.js?v=20261214"></script>
   <script src="js/main.js?v=20261206"></script>
 </body>
 </html>
