@@ -31,6 +31,7 @@ const notice = msg => document.querySelector('.map-wrap').insertAdjacentHTML('be
 async function initHome() {
   if (typeof L === 'undefined') throw new Error('Leaflet gagal dimuat dari unpkg.com');
   const map = makeMap('map'), panel = document.getElementById('panel');
+  map.attributionControl.setPosition('bottomleft');
   const [air, geo] = await Promise.all([loadAirports(), loadCountries().catch(() => {
     notice('GeoJSON negara gagal dimuat, jadi negara belum bisa diklik. Gunakan kolom pencarian, atau simpan GeoJSON di data/countries.geojson.');
     return { type: 'FeatureCollection', features: [] };
@@ -204,11 +205,6 @@ async function initHome() {
     routeSelection.to = event.detail.to;
     drawRoute();
   });
-
-  document.getElementById('reset').onclick = () => {
-    closePanel();
-    map.flyTo(...HOME);
-  };
 
   const q = document.getElementById('search'), res = document.getElementById('results');
   q.oninput = () => {

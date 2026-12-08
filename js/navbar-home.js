@@ -1,4 +1,6 @@
 /* Navbar KHUSUS index.html. Halaman lain memakai js/navbar.js. Ubah file ini tanpa memengaruhi halaman lain. */
+import { supabase } from './supabaseClient.js';
+
 (function () {
   const PAGES = { 'index.html': 'Home', 'plan-trip.html': 'Plan Trip', 'Hotel.html': 'Hotel', 'destinations.html': 'Destinations', 'about.html': 'About' };
   const nav = document.getElementById('nav');
@@ -30,19 +32,26 @@
   document.addEventListener('click', e => { if (!box.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
-  try { // status login Supabase (sesi disimpan supabase-js di localStorage)
-    const key = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k)), u = key && (JSON.parse(localStorage.getItem(key)) || {}).user;
-    if (u && u.email) {
-      const nm = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
-      btn.firstChild.textContent = '♙ ' + nm.split(' ')[0] + ' ';
-      box.querySelector('.hn-popup-auth').innerHTML = '<a role="menuitem" href="profile.html">Profil</a><a role="menuitem" href="#" id="nv-out">Logout</a>';
-      box.querySelector('#nv-out').onclick = async e => {
-        e.preventDefault();
-        try { await (await import('./supabaseClient.js')).supabase.auth.signOut(); } catch (err) { Object.keys(localStorage).filter(k => /^sb-.+-auth-token$/.test(k)).forEach(k => localStorage.removeItem(k)); }
-        location.href = 'login.html';
-      };
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) throw error;
+    const u = data.session && data.session.user;
+    if (!u || !u.email) return;
+
+    const nm = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
+    btn.firstChild.textContent = '♙ ' + nm.split(' ')[0] + ' ';
+    const authActions = box.querySelector('.hn-popup-auth');
+    authActions.classList.add('logged-in');
+    authActions.innerHTML = '<a role="menuitem" href="#" id="nv-out">Logout</a>';
+    box.querySelector('#nv-out').onclick = async e => {
+      e.preventDefault();
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) {
+        console.error('Logout gagal.', signOutError);
+        return;
+      }
+      location.href = 'login.html';
     }
-  } catch (e) { /* abaikan */ }
+  }).catch(error => console.error('Status login tidak dapat dimuat.', error));
 
   // Tinggi navbar nyata, dipakai home.css untuk tinggi peta.
   const setH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');

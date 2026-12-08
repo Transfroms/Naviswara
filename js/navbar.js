@@ -34,19 +34,27 @@
   document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
-  try { // status login Supabase (sesi disimpan supabase-js di localStorage)
-    const key = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k)), u = key && (JSON.parse(localStorage.getItem(key)) || {}).user;
+  import('./supabaseClient.js').then(async ({ supabase }) => {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    const u = data.session && data.session.user;
     if (u && u.email) {
       const nm = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
       toggle.firstChild.textContent = '♙ ' + nm.split(' ')[0] + ' ';
-      popup.querySelector('.account-popup-auth').innerHTML = '<a role="menuitem" href="profile.html">Profil</a><a role="menuitem" href="#" id="nv-out">Logout</a>';
+      const authActions = popup.querySelector('.account-popup-auth');
+      authActions.classList.add('logged-in');
+      authActions.innerHTML = '<a role="menuitem" href="#" id="nv-out">Logout</a>';
       popup.querySelector('#nv-out').onclick = async e => {
         e.preventDefault();
-        try { await (await import('./supabaseClient.js')).supabase.auth.signOut(); } catch (err) { Object.keys(localStorage).filter(k => /^sb-.+-auth-token$/.test(k)).forEach(k => localStorage.removeItem(k)); }
+        const { error: signOutError } = await supabase.auth.signOut();
+        if (signOutError) {
+          console.error('Logout gagal.', signOutError);
+          return;
+        }
         location.href = 'login.html';
       };
     }
-  } catch (e) { /* abaikan */ }
+  }).catch(error => console.error('Status login tidak dapat dimuat.', error));
 
   // Tinggi navbar yang sebenarnya, dipakai CSS agar tinggi peta selalu pas di semua layar.
   const setH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
