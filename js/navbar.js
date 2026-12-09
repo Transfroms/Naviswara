@@ -37,20 +37,8 @@
   import('./supabaseClient.js').then(async ({ supabase }) => {
     const updateAuthMenu = user => {
       const authActions = popup.querySelector('.account-popup-auth');
-      if (!user) {
-        toggle.firstChild.textContent = '♙ Akun ';
-        authActions.classList.remove('logged-in');
-        authActions.innerHTML = `<a role="menuitem" href="login.html"${is('login.html') ? ' aria-current="page"' : ''}>Login</a>
-          <a role="menuitem" href="signup.html"${is('signup.html') ? ' aria-current="page"' : ''}>Sign up</a>`;
-        authActions.querySelectorAll('a').forEach(a => a.onclick = () => setOpen(false));
-        return;
-      }
-
-      const name = user.user_metadata?.name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Akun';
-      toggle.firstChild.textContent = '♙ ' + name.split(' ')[0] + ' ';
-      authActions.classList.add('logged-in');
-      authActions.innerHTML = '<a role="menuitem" href="#" id="nv-out">Logout</a>';
-      authActions.querySelector('#nv-out').onclick = async event => {
+      const pageAuthAction = document.querySelector('[data-page-auth-action]');
+      const signOut = async event => {
         event.preventDefault();
         const { error } = await supabase.auth.signOut();
         if (error) {
@@ -59,6 +47,31 @@
         }
         location.href = 'login.html';
       };
+
+      if (!user) {
+        toggle.firstChild.textContent = '♙ Akun ';
+        authActions.classList.remove('logged-in');
+        authActions.innerHTML = `<a role="menuitem" href="login.html"${is('login.html') ? ' aria-current="page"' : ''}>Login</a>
+          <a role="menuitem" href="signup.html"${is('signup.html') ? ' aria-current="page"' : ''}>Sign up</a>`;
+        authActions.querySelectorAll('a').forEach(a => a.onclick = () => setOpen(false));
+        if (pageAuthAction) {
+          pageAuthAction.textContent = 'Login';
+          pageAuthAction.href = 'login.html';
+          pageAuthAction.onclick = null;
+        }
+        return;
+      }
+
+      const name = user.user_metadata?.name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Akun';
+      toggle.firstChild.textContent = '♙ ' + name.split(' ')[0] + ' ';
+      authActions.classList.add('logged-in');
+      authActions.innerHTML = '<a role="menuitem" href="#" id="nv-out">Logout</a>';
+      authActions.querySelector('#nv-out').onclick = signOut;
+      if (pageAuthAction) {
+        pageAuthAction.textContent = 'Logout';
+        pageAuthAction.href = '#';
+        pageAuthAction.onclick = signOut;
+      }
     };
 
     const { data, error } = await supabase.auth.getSession();
