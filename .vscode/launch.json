@@ -5,10 +5,11 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Live Server: Naviswara",
             "type": "msedge",
             "request": "launch",
-            "name": "Open index.html",
-            "file": "c:\\Users\\Athaya Ramadhan Y\\Downloads\\world-traveler\\index.html"
+            "url": "http://127.0.0.1:5500/index.html",
+            "webRoot": "${workspaceFolder}"
         }
     ]
 }

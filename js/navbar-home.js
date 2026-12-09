@@ -32,26 +32,38 @@ import { supabase } from './supabaseClient.js';
   document.addEventListener('click', e => { if (!box.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
-  supabase.auth.getSession().then(({ data, error }) => {
-    if (error) throw error;
-    const u = data.session && data.session.user;
-    if (!u || !u.email) return;
-
-    const nm = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
-    btn.firstChild.textContent = '♙ ' + nm.split(' ')[0] + ' ';
+  const updateAuthMenu = user => {
     const authActions = box.querySelector('.hn-popup-auth');
+    if (!user) {
+      btn.firstChild.textContent = '♙ Akun ';
+      authActions.classList.remove('logged-in');
+      authActions.innerHTML = '<a role="menuitem" href="login.html">Login</a><a role="menuitem" href="signup.html">Sign up</a>';
+      authActions.querySelectorAll('a').forEach(a => a.onclick = () => setOpen(false));
+      return;
+    }
+
+    const name = user.user_metadata?.name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Akun';
+    btn.firstChild.textContent = '♙ ' + name.split(' ')[0] + ' ';
     authActions.classList.add('logged-in');
     authActions.innerHTML = '<a role="menuitem" href="#" id="nv-out">Logout</a>';
-    box.querySelector('#nv-out').onclick = async e => {
-      e.preventDefault();
-      const { error: signOutError } = await supabase.auth.signOut();
-      if (signOutError) {
-        console.error('Logout gagal.', signOutError);
+    authActions.querySelector('#nv-out').onclick = async event => {
+      event.preventDefault();
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        console.error('Logout gagal.', error);
         return;
       }
       location.href = 'login.html';
-    }
-  }).catch(error => console.error('Status login tidak dapat dimuat.', error));
+    };
+  };
+
+  supabase.auth.getSession()
+    .then(({ data, error }) => {
+      if (error) throw error;
+      updateAuthMenu(data.session?.user || null);
+    })
+    .catch(error => console.error('Status login tidak dapat dimuat.', error));
+  supabase.auth.onAuthStateChange((_event, session) => updateAuthMenu(session?.user || null));
 
   // Tinggi navbar nyata, dipakai home.css untuk tinggi peta.
   const setH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');

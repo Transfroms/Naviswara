@@ -35,25 +35,36 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
   import('./supabaseClient.js').then(async ({ supabase }) => {
-    const { data, error } = await supabase.auth.getSession();
-    if (error) throw error;
-    const u = data.session && data.session.user;
-    if (u && u.email) {
-      const nm = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
-      toggle.firstChild.textContent = '♙ ' + nm.split(' ')[0] + ' ';
+    const updateAuthMenu = user => {
       const authActions = popup.querySelector('.account-popup-auth');
+      if (!user) {
+        toggle.firstChild.textContent = '♙ Akun ';
+        authActions.classList.remove('logged-in');
+        authActions.innerHTML = `<a role="menuitem" href="login.html"${is('login.html') ? ' aria-current="page"' : ''}>Login</a>
+          <a role="menuitem" href="signup.html"${is('signup.html') ? ' aria-current="page"' : ''}>Sign up</a>`;
+        authActions.querySelectorAll('a').forEach(a => a.onclick = () => setOpen(false));
+        return;
+      }
+
+      const name = user.user_metadata?.name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Akun';
+      toggle.firstChild.textContent = '♙ ' + name.split(' ')[0] + ' ';
       authActions.classList.add('logged-in');
       authActions.innerHTML = '<a role="menuitem" href="#" id="nv-out">Logout</a>';
-      popup.querySelector('#nv-out').onclick = async e => {
-        e.preventDefault();
-        const { error: signOutError } = await supabase.auth.signOut();
-        if (signOutError) {
-          console.error('Logout gagal.', signOutError);
+      authActions.querySelector('#nv-out').onclick = async event => {
+        event.preventDefault();
+        const { error } = await supabase.auth.signOut();
+        if (error) {
+          console.error('Logout gagal.', error);
           return;
         }
         location.href = 'login.html';
       };
-    }
+    };
+
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    updateAuthMenu(data.session?.user || null);
+    supabase.auth.onAuthStateChange((_event, session) => updateAuthMenu(session?.user || null));
   }).catch(error => console.error('Status login tidak dapat dimuat.', error));
 
   // Tinggi navbar yang sebenarnya, dipakai CSS agar tinggi peta selalu pas di semua layar.
